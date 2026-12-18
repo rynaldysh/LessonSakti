@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30 Soal Campuran &amp; Rasio (Variasi &amp; Mengecoh)</title>
+  <style>
+    :root {
+      --purple-bg: #7c3aed;
+      --purple-dark: #5b21b6;
+      --purple-light: #ede9fe;
+      --navy: #0f172a;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #8b3dff 0%, var(--purple-bg) 50%, #6d28d9 100%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .brand-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-weight: 600;
+    }
+
+    .pill.correct { background: rgba(22, 163, 74, 0.25); color: #86efac; }
+    .pill.wrong { background: rgba(220, 38, 38, 0.25); color: #fca5a5; }
+
+    .nav-dots {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 2px 6px;
+      scrollbar-width: thin;
+    }
+
+    .dot {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .dot:hover { transform: translateY(-1px); background: #334155; }
+    .dot.active { border-color: #fff; background: #0f172a; box-shadow: 0 0 0 2px rgba(255,255,255,0.28); }
+    .dot.done-correct { background: var(--green); color: #fff; }
+    .dot.done-wrong { background: var(--red); color: #fff; }
+    .dot.in-progress { background: #d97706; color: #fff; }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255,255,255,0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399, #22c55e);
+      transition: width 0.25s ease;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 36px;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .chip:hover { background: rgba(255,255,255,0.28); }
+    .chip.active { background: #fff; color: var(--purple-dark); border-color: #fff; }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+      padding: 26px 28px;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .part-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--purple-dark);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .info-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--purple-bg);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .type-badge {
+      background: var(--purple-light);
+      color: var(--purple-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .attempt-badge {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .story {
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: #1e293b;
+      margin-bottom: 16px;
+    }
+
+    .question-text {
+      font-size: 16.5px;
+      line-height: 1.6;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 18px;
+    }
+
+    .answer-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="number"] {
+      width: 145px;
+      padding: 11px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="number"]:focus {
+      border-color: var(--purple-bg);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+    }
+
+    input[type="number"]:disabled {
+      background: #f1f5f9;
+      color: #475569;
+      cursor: not-allowed;
+    }
+
+    .unit-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: #334155;
+      min-width: 52px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--purple-bg);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--purple-dark); }
+
+    .btn-hint {
+      background: var(--amber-bg);
+      color: #92400e;
+    }
+    .btn-hint:hover:not(:disabled) { background: #fde68a; }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-secondary:hover:not(:disabled) { background: #e2e8f0; }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.correct { background: var(--green-bg); color: #166534; border: 1px solid #86efac; }
+    .feedback.wrong { background: var(--red-bg); color: #991b1b; border: 1px solid #fca5a5; }
+    .feedback.hint { background: var(--amber-bg); color: #92400e; border: 1px solid #fcd34d; }
+
+    .steps {
+      margin-top: 10px;
+      padding-left: 18px;
+    }
+    .steps li { margin-bottom: 4px; }
+
+    .card-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .summary-panel {
+      display: none;
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+    }
+
+    .summary-panel.show { display: block; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 16px 0 18px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--purple-dark);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .summary-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 20px 18px; }
+      .story, .question-text { font-size: 15.5px; }
+      input[type="number"] { width: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="brand-badge">A</span>
+          <span>30 Soal Campuran &amp; Rasio (Variasi Mengecoh)</span>
+        </div>
+        <div class="stats-bar">
+          <span class="pill" id="statProgress">0/30 Selesai</span>
+          <span class="pill correct" id="statCorrect">Benar: 0</span>
+          <span class="pill wrong" id="statWrong">Salah: 0</span>
+        </div>
+      </div>
+      <div class="nav-dots" id="navDots" aria-label="Navigasi Nomor Soal"></div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="stage">
+      <div class="filter-row">
+        <div class="filter-group" id="typeFilters">
+          <button class="chip active" data-filter="all">Semua (30)</button>
+          <button class="chip" data-filter="Total Campuran">Total Campuran (8)</button>
+          <button class="chip" data-filter="Bahan yang Dicampurkan">Air / Bahan Lain (8)</button>
+          <button class="chip" data-filter="Bahan dari Total">Bahan dari Total (7)</button>
+          <button class="chip" data-filter="Tambahan / Selisih">Tambahan / Selisih (7)</button>
+        </div>
+        <button class="chip" id="toggleSummaryBtn">Ringkasan Nilai</button>
+      </div>
+
+      <section class="card" id="questionCard">
+        <div class="card-header">
+          <div class="part-label">
+            <span class="info-dot">i</span>
+            <span id="partText">Part 1.</span>
+            <span id="topicTag" style="color:#64748b;font-weight:600;"></span>
+          </div>
+          <div class="meta-right">
+            <span class="type-badge" id="typeBadge">Total Campuran</span>
+            <span class="attempt-badge" id="attemptBadge">Attempt: 1/2</span>
+          </div>
+        </div>
+
+        <p class="story" id="storyText"></p>
+        <p class="question-text" id="questionText"></p>
+
+        <div class="answer-row">
+          <div class="input-wrap">
+            <input type="number" id="answerInput" placeholder="Isi angka" inputmode="numeric" />
+            <span class="unit-label" id="unitLabel">kg</span>
+          </div>
+          <button class="btn btn-primary" id="checkBtn">Cek Jawaban</button>
+          <button class="btn btn-hint" id="hintBtn">Petunjuk</button>
+        </div>
+
+        <div class="feedback" id="feedbackBox"></div>
+
+        <div class="card-footer">
+          <button class="btn btn-secondary" id="prevBtn">← Sebelumnya</button>
+          <span style="font-size:13px;color:#64748b;font-weight:600;" id="counterText">Soal 1 dari 30</span>
+          <button class="btn btn-secondary" id="nextBtn">Berikutnya →</button>
+        </div>
+      </section>
+
+      <section class="summary-panel" id="summaryPanel">
+        <h2 style="font-size:20px;color:#0f172a;">Ringkasan Hasil Latihan</h2>
+        <p style="font-size:14px;color:#64748b;margin-top:4px;">Progres pengerjaan tersimpan otomatis selama halaman ini dibuka.</p>
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="sumScore">0</div>
+            <div class="stat-label">Nilai (0–100)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" style="color:#16a34a;" id="sumCorrect">0</div>
+            <div class="stat-label">Benar</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" style="color:#dc2626;" id="sumWrong">0</div>
+            <div class="stat-label">Salah</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" style="color:#d97706;" id="sumLeft">30</div>
+            <div class="stat-label">Belum Selesai</div>
+          </div>
+        </div>
+        <div class="summary-actions">
+          <button class="btn btn-primary" id="backToQuizBtn">Kembali ke Soal</button>
+          <button class="btn btn-secondary" id="resetBtn">Reset Semua Soal</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const QUESTIONS = [{"id": 1, "part": "Part 1", "type": "Total Campuran", "icon": "🎨", "tag": "Seni Lukis", "story": "Sambil mempelajari karya pelukis terkenal di kelas 6, tim dekorasi menyiapkan cat warna oranye untuk panggung: mereka mencampurkan <strong>3 kg cat merah</strong> dan <strong>5 kg cat kuning</strong>. Kemarin mereka juga sempat menyimpan 2 kaleng kuas di gudang.", "question": "Berapa kilogram <strong>cat oranye</strong> yang didapat jika mereka menggunakan <strong>20 kg cat kuning</strong> untuk pencampurannya?", "answer": 32, "unit": "kg", "hint": "Abaikan jumlah kaleng kuas (pengalih perhatian). Fokus pada cat kuning: 20 ÷ 5 = 4 kali lipat, lalu kalikan dengan total bagian (3 + 5).", "steps": ["Total bagian cat oranye dasar: 3 + 5 = 8 kg.", "Kelipatan cat kuning: 20 ÷ 5 = 4 kali.", "Total cat oranye yang didapat: 8 × 4 = <strong>32 kg</strong>."]}, {"id": 2, "part": "Part 2", "type": "Total Campuran", "icon": "🥤", "tag": "Kantin Sehat", "story": "Saat jam istirahat kedua tiba, Raka dan teman-temannya meracik minuman soda melon untuk 12 pengunjung pertama dengan mencampurkan <strong>6 liter air soda</strong> dan <strong>2 liter sirup melon</strong>.", "question": "Jika nanti Raka memakai <strong>10 liter sirup melon</strong> dengan takaran yang sama, berapa liter <strong>total minuman soda melon</strong> yang dihasilkan?", "answer": 40, "unit": "liter", "hint": "Angka 12 pengunjung bukan bagian dari rasio minuman. Bandingkan 10 liter sirup melon dengan 2 liter pada resep awal.", "steps": ["Total bagian minuman dasar: 6 + 2 = 8 liter.", "Kelipatan sirup melon: 10 ÷ 2 = 5 kali.", "Total minuman soda melon: 8 × 5 = <strong>40 liter</strong>."]}, {"id": 3, "part": "Part 3", "type": "Total Campuran", "icon": "🧱", "tag": "Misi Detektif", "story": "Di catatan proyek perbaikan taman sekolah, tertulis bahwa untuk menambal 3 lubang kecil di jalan setapak, Pak Budi mencampurkan <strong>4 karung pasir halus</strong> dan <strong>1 karung semen</strong>.", "question": "Berapa karung <strong>total adukan plester</strong> yang terbentuk apabila Pak Budi sudah menuangkan <strong>24 karung pasir halus</strong>?", "answer": 30, "unit": "karung", "hint": "Angka 3 lubang kecil hanya keterangan cerita. Cari berapa kali lipat 24 karung dibanding 4 karung pasir halus.", "steps": ["Total bagian adukan dasar: 4 + 1 = 5 karung.", "Kelipatan pasir halus: 24 ÷ 4 = 6 kali.", "Total adukan plester: 5 × 6 = <strong>30 karung</strong>."]}, {"id": 4, "part": "Part 4", "type": "Total Campuran", "icon": "🍞", "tag": "Dapur Roti", "story": "Dalam buku resep nenek halaman 14, adonan kering roti lembut selalu dibuat dari campuran <strong>5 kg tepung terigu</strong> dan <strong>2 kg gula pasir</strong>, lalu didiamkan selama 30 menit.", "question": "Seandainya toko roti menghabiskan <strong>14 kg gula pasir</strong> untuk adonan tersebut, berapa kilogram <strong>total adonan kering</strong> yang diperoleh?", "answer": 49, "unit": "kg", "hint": "Halaman 14 dan 30 menit adalah informasi pengecoh. Fokus pada rasio 5 : 2 dan gula pasir yang berubah dari 2 kg menjadi 14 kg.", "steps": ["Total bagian adonan dasar: 5 + 2 = 7 kg.", "Kelipatan gula pasir: 14 ÷ 2 = 7 kali.", "Total adonan kering: 7 × 7 = <strong>49 kg</strong>."]}, {"id": 5, "part": "Part 5", "type": "Total Campuran", "icon": "🍉", "tag": "Es Buah Pesta", "story": "Sambil menghitung kursi di aula, panitia perpisahan memotong <strong>2 kg semangka</strong>, <strong>3 kg melon</strong>, dan <strong>1 kg nanas</strong> untuk dijadikan satu wadah es buah campur.", "question": "Kalau panitia ternyata memakai <strong>12 kg melon</strong> dengan perbandingan tetap, berapa kilogram <strong>seluruh campuran buah</strong> itu?", "answer": 24, "unit": "kg", "hint": "Perhatikan bahan yang diketahui adalah melon (3 kg → 12 kg), bukan semangka atau nanas. Jumlahkan ketiga bahan dulu!", "steps": ["Total bagian campuran buah dasar: 2 + 3 + 1 = 6 kg.", "Kelipatan melon: 12 ÷ 3 = 4 kali.", "Total seluruh campuran buah: 6 × 4 = <strong>24 kg</strong>."]}, {"id": 6, "part": "Part 6", "type": "Total Campuran", "icon": "🖌️", "tag": "Mural Senja", "story": "Agar warna langit senja di dinding kelas tampak menyala, pelukis cilik mencampurkan <strong>5 liter cat putih</strong>, <strong>2 liter cat ungu</strong>, dan <strong>4 liter cat biru</strong> ke dalam ember besar.", "question": "Berapa liter <strong>cat langit senja</strong> yang didapat jika mereka menuangkan <strong>12 liter cat biru</strong>?", "answer": 33, "unit": "liter", "hint": "Cat biru ada di posisi terakhir pada kalimat cerita (4 liter). Cari kelipatannya terhadap 12 liter, lalu kalikan dengan total bagian (5 + 2 + 4).", "steps": ["Total bagian cat langit senja dasar: 5 + 2 + 4 = 11 liter.", "Kelipatan cat biru: 12 ÷ 4 = 3 kali.", "Total cat langit senja: 11 × 3 = <strong>33 liter</strong>."]}, {"id": 7, "part": "Part 7", "type": "Total Campuran", "icon": "🧼", "tag": "Sabun Alami", "story": "Dalam buku eksperimen IPA bab 4, campuran sabun cair alami dibuat dari <strong>30 ml minyak kelapa</strong>, <strong>45 ml minyak zaitun</strong>, dan <strong>60 ml air murni</strong>.", "question": "Jika kelompok Sinta hanya memiliki <strong>90 ml minyak kelapa</strong> dan memakainya semua sesuai perbandingan, berapa ml <strong>total campuran sabun</strong> yang bisa dibuat?", "answer": 405, "unit": "ml", "hint": "Bab 4 hanya pengecoh. Minyak kelapa naik dari 30 ml menjadi 90 ml (3 kali lipat).", "steps": ["Total bagian sabun dasar: 30 + 45 + 60 = 135 ml.", "Kelipatan minyak kelapa: 90 ÷ 30 = 3 kali.", "Total campuran sabun: 135 × 3 = <strong>405 ml</strong>."]}, {"id": 8, "part": "Part 8", "type": "Total Campuran", "icon": "🐟", "tag": "Pakan Ikan", "story": "Setiap pagi pukul 06.00, paman meramu adonan pakan lele dengan mencampurkan <strong>7 kg dedak halus</strong> dan <strong>3 kg tepung ikan</strong>, ditambah segenggam vitamin.", "question": "Apabila hari ini paman menggunakan <strong>24 kg tepung ikan</strong>, berapa kilogram <strong>total adonan pakan</strong> (tanpa menghitung vitamin)?", "answer": 80, "unit": "kg", "hint": "Yang diketahui 24 kg adalah tepung ikan (bagian 3), bukan dedak halus (bagian 7)!", "steps": ["Total bagian adonan pakan dasar: 7 + 3 = 10 kg.", "Kelipatan tepung ikan: 24 ÷ 3 = 8 kali.", "Total adonan pakan: 10 × 8 = <strong>80 kg</strong>."]}, {"id": 9, "part": "Part 9", "type": "Bahan yang Dicampurkan", "icon": "🧃", "tag": "Sirup Leci", "story": "Untuk membuat minuman di acara lomba lari, petugas membutuhkan <strong>2 liter sirup leci</strong> yang selalu dilarutkan dengan <strong>7 liter air matang</strong>.", "question": "Jika di meja panitia sudah dituangkan <strong>12 liter sirup leci</strong>, berapa liter <strong>air matang yang perlu dicampurkan</strong>?", "answer": 42, "unit": "liter", "hint": "Yang ditanya BUKAN total minuman, melainkan air matang saja! Sirup leci naik dari 2 ke 12 liter.", "steps": ["Perbandingan sirup leci : air matang = 2 : 7.", "Kelipatan sirup leci: 12 ÷ 2 = 6 kali.", "Air matang yang perlu dicampurkan: 7 × 6 = <strong>42 liter</strong>."]}, {"id": 10, "part": "Part 10", "type": "Bahan yang Dicampurkan", "icon": "🏗️", "tag": "Adukan Semen", "story": "Tukang bangunan selalu mengikuti aturan lama: untuk <strong>9 liter air</strong>, mereka wajib memasukkan <strong>3 karung semen</strong> ke dalam molen.", "question": "Apabila tukang baru saja memasukkan <strong>15 karung semen</strong>, berapa liter <strong>air yang harus dicampurkan</strong> agar kekentalannya tetap sama?", "answer": 45, "unit": "liter", "hint": "Hati-hati, kalimat awal menyebut air lebih dulu (9), sedangkan yang diketahui 15 adalah karung semen (3).", "steps": ["Perbandingan semen : air = 3 : 9.", "Kelipatan semen: 15 ÷ 3 = 5 kali.", "Air yang harus dicampurkan: 9 × 5 = <strong>45 liter</strong>."]}, {"id": 11, "part": "Part 11", "type": "Bahan yang Dicampurkan", "icon": "☕", "tag": "Kopi Susu", "story": "Di kedai milik Kak Dimas, 1 teko kopi susu dibuat dengan mencampurkan <strong>80 ml susu segar</strong> untuk setiap <strong>20 ml kopi cair</strong> dan dijual seharga Rp15.000.", "question": "Jika pesanan pagi ini memakai <strong>120 ml kopi cair</strong>, berapa ml <strong>susu segar yang perlu dituangkan</strong>?", "answer": 480, "unit": "ml", "hint": "Harga Rp15.000 hanya pengalih perhatian. Bandingkan 120 ml kopi cair dengan 20 ml kopi cair.", "steps": ["Perbandingan kopi cair : susu segar = 20 : 80.", "Kelipatan kopi cair: 120 ÷ 20 = 6 kali.", "Susu segar yang perlu dituangkan: 80 × 6 = <strong>480 ml</strong>."]}, {"id": 12, "part": "Part 12", "type": "Bahan yang Dicampurkan", "icon": "🌿", "tag": "Cat Hijau Daun", "story": "Sambil merapikan meja seni yang berisi 4 botol lem, Naya mencampurkan <strong>5 kg cat kuning</strong> dengan <strong>2 kg cat biru</strong> untuk menghasilkan warna hijau daun.", "question": "Jika Naya baru saja menimbang <strong>35 kg cat kuning</strong>, berapa kilogram <strong>cat biru yang harus dicampurkan</strong>?", "answer": 14, "unit": "kg", "hint": "Perhatikan yang ditanya hanya cat biru yang dicampurkan, bukan total cat hijau daun.", "steps": ["Perbandingan cat kuning : cat biru = 5 : 2.", "Kelipatan cat kuning: 35 ÷ 5 = 7 kali.", "Cat biru yang harus dicampurkan: 2 × 7 = <strong>14 kg</strong>."]}, {"id": 13, "part": "Part 13", "type": "Bahan yang Dicampurkan", "icon": "🧂", "tag": "Larutan Garam", "story": "Saat praktikum biologi minggu ke-2, guru mencampurkan <strong>150 ml air hangat</strong> bersama <strong>25 gram garam dapur</strong> di dalam gelas ukur.", "question": "Untuk eksperimen kelas sebelah yang memakai <strong>75 gram garam dapur</strong>, berapa ml <strong>air hangat yang diperlukan</strong>?", "answer": 450, "unit": "ml", "hint": "Minggu ke-2 hanya keterangan cerita. Garam dapur naik dari 25 gram ke 75 gram (3 kali lipat).", "steps": ["Perbandingan garam : air hangat = 25 : 150.", "Kelipatan garam: 75 ÷ 25 = 3 kali.", "Air hangat yang diperlukan: 150 × 3 = <strong>450 ml</strong>."]}, {"id": 14, "part": "Part 14", "type": "Bahan yang Dicampurkan", "icon": "🪴", "tag": "Pupuk Cair", "story": "Agar tanaman cabai berbuah lebat, Dito meracik pupuk cair dengan menakar <strong>2 tutup ekstrak daun</strong> untuk setiap <strong>6 liter air hujan</strong>.", "question": "Kalau Dito sudah menyiapkan <strong>30 liter air hujan</strong> di dalam ember, berapa tutup <strong>ekstrak daun yang perlu dicampurkan</strong>?", "answer": 10, "unit": "tutup", "hint": "Bandingkan air hujan: 30 ÷ 6 = 5 kali lipat, lalu kalikan dengan 2 tutup ekstrak daun.", "steps": ["Perbandingan air hujan : ekstrak daun = 6 : 2.", "Kelipatan air hujan: 30 ÷ 6 = 5 kali.", "Ekstrak daun yang diperlukan: 2 × 5 = <strong>10 tutup</strong>."]}, {"id": 15, "part": "Part 15", "type": "Bahan yang Dicampurkan", "icon": "🍲", "tag": "Adonan Bakso", "story": "Bu Sari terkenal karena baksonya kenyal: setiap <strong>4 kg daging sapi</strong> selalu diaduk bersama <strong>1 kg tepung tapioka</strong> sebelum dibentuk menjadi 80 butir.", "question": "Jika hari Minggu Bu Sari menggiling <strong>28 kg daging sapi</strong>, berapa kilogram <strong>tepung tapioka yang harus dicampurkan</strong>?", "answer": 7, "unit": "kg", "hint": "Angka 80 butir tidak memengaruhi rasio daging dan tepung. Fokus pada 28 ÷ 4.", "steps": ["Perbandingan daging sapi : tepung tapioka = 4 : 1.", "Kelipatan daging sapi: 28 ÷ 4 = 7 kali.", "Tepung tapioka yang dibutuhkan: 1 × 7 = <strong>7 kg</strong>."]}, {"id": 16, "part": "Part 16", "type": "Bahan yang Dicampurkan", "icon": "🧋", "tag": "Teh Tarik", "story": "Pada bazar sekolah yang berlangsung selama 3 jam, Tari membuat teh tarik dengan perbandingan <strong>4 gelas teh pekat</strong> dan <strong>3 gelas susu cair</strong>.", "question": "Bila Tari sudah menyeduh <strong>27 gelas susu cair</strong>, berapa gelas <strong>teh pekat yang perlu dicampurkan</strong>?", "answer": 36, "unit": "gelas", "hint": "Susu cair (3) berubah menjadi 27 gelas. Jangan terkecoh dengan durasi 3 jam!", "steps": ["Perbandingan susu cair : teh pekat = 3 : 4.", "Kelipatan susu cair: 27 ÷ 3 = 9 kali.", "Teh pekat yang perlu dicampurkan: 4 × 9 = <strong>36 gelas</strong>."]}, {"id": 17, "part": "Part 17", "type": "Bahan dari Total", "icon": "🍊", "tag": "Jus Jeruk", "story": "Di ruang panitia olahraga, tersedia resep minuman segar: mencampurkan <strong>2 liter konsentrat jeruk</strong> dan <strong>5 liter air dingin</strong>.", "question": "Jika target panitia adalah membuat tepat <strong>42 liter minuman jeruk</strong>, berapa liter <strong>air dingin</strong> yang harus disiapkan?", "answer": 30, "unit": "liter", "hint": "Karena 42 liter adalah TOTAL minuman, bagi dulu dengan (2 + 5) untuk mencari faktor pengalinya.", "steps": ["Total bagian dasar: 2 + 5 = 7 liter.", "Faktor kelipatan total: 42 ÷ 7 = 6 kali.", "Air dingin yang dibutuhkan: 5 × 6 = <strong>30 liter</strong>."]}, {"id": 18, "part": "Part 18", "type": "Bahan dari Total", "icon": "🍮", "tag": "Puding Cokelat", "story": "Koki restoran menuliskan perbandingan rahasia puding lembutnya: <strong>300 ml air panas</strong> dicampur dengan <strong>400 ml susu cokelat</strong>.", "question": "Untuk acara ulang tahun, ia ingin membuat total <strong>3500 ml adonan puding</strong>. Berapa ml <strong>susu cokelat</strong> yang terpakai?", "answer": 2000, "unit": "ml", "hint": "Jumlahkan 300 + 400 = 700 ml sebagai satu paket adonan dasar, lalu bagi 3.500 dengan 700.", "steps": ["Total adonan dasar: 300 + 400 = 700 ml.", "Kelipatan paket: 3500 ÷ 700 = 5 kali.", "Susu cokelat yang terpakai: 400 × 5 = <strong>2000 ml</strong>."]}, {"id": 19, "part": "Part 19", "type": "Bahan dari Total", "icon": "🌱", "tag": "Media Tanam", "story": "Sebelum menanam 10 bibit bunga mawar, Bimo meracik media tanam dari <strong>2 kg sekam bakar</strong>, <strong>3 kg tanah hitam</strong>, dan <strong>1 kg kompos</strong>.", "question": "Apabila Bimo berhasil menghasilkan <strong>48 kg campuran media tanam</strong>, berapa kilogram <strong>tanah hitam</strong> yang ada di dalamnya?", "answer": 24, "unit": "kg", "hint": "10 bibit bunga tidak dipakai dalam hitungan. Total bagian dasar adalah 2 + 3 + 1 = 6.", "steps": ["Total bagian dasar: 2 + 3 + 1 = 6 kg.", "Kelipatan total: 48 ÷ 6 = 8 kali.", "Tanah hitam yang dipakai: 3 × 8 = <strong>24 kg</strong>."]}, {"id": 20, "part": "Part 20", "type": "Bahan dari Total", "icon": "🍓", "tag": "Smoothie Beri", "story": "Menurut catatan ahli gizi, smoothie beri dibuat dari <strong>2 bagian pisang</strong>, <strong>3 bagian stroberi</strong>, dan <strong>3 bagian yogurt</strong>.", "question": "Jika Lala menyajikan total <strong>400 gram smoothie beri</strong>, berapa gram <strong>yogurt</strong> yang digunakan?", "answer": 150, "unit": "gram", "hint": "Total seluruh bagian adalah 2 + 3 + 3 = 8 bagian. Cari nilai 1 bagian terlebih dahulu!", "steps": ["Total bagian: 2 + 3 + 3 = 8 bagian.", "Berat 1 bagian: 400 ÷ 8 = 50 gram.", "Berat yogurt (3 bagian): 3 × 50 = <strong>150 gram</strong>."]}, {"id": 21, "part": "Part 21", "type": "Bahan dari Total", "icon": "🎀", "tag": "Cat Pastel", "story": "Di studio seni, cat pastel lembut dibuat dengan mengaduk <strong>6 kaleng cat putih</strong> dan <strong>3 kaleng cat merah muda</strong>.", "question": "Jika hasil akhirnya tepat berjumlah <strong>45 kaleng cat pastel</strong>, berapa kaleng <strong>cat merah muda</strong> yang dipakai?", "answer": 15, "unit": "kaleng", "hint": "Hati-hati, cat merah muda adalah angka 3 (disebut belakangan). Total bagian dasar 6 + 3 = 9.", "steps": ["Total bagian dasar: 6 + 3 = 9 kaleng.", "Kelipatan total: 45 ÷ 9 = 5 kali.", "Cat merah muda yang dipakai: 3 × 5 = <strong>15 kaleng</strong>."]}, {"id": 22, "part": "Part 22", "type": "Bahan dari Total", "icon": "🧁", "tag": "Kue Pandan", "story": "Dalam loyang ukuran sedang, ibu mencampurkan <strong>4 cangkir tepung beras</strong>, <strong>2 cangkir gula halus</strong>, dan <strong>4 cangkir santan kental</strong>.", "question": "Jika suatu hari seluruh campuran kue pandan berjumlah <strong>60 cangkir</strong>, berapa cangkir <strong>santan kental</strong> yang digunakan?", "answer": 24, "unit": "cangkir", "hint": "Total bagian dasar adalah 4 + 2 + 4 = 10 cangkir.", "steps": ["Total bagian dasar: 4 + 2 + 4 = 10 cangkir.", "Kelipatan total: 60 ÷ 10 = 6 kali.", "Santan kental yang digunakan: 4 × 6 = <strong>24 cangkir</strong>."]}, {"id": 23, "part": "Part 23", "type": "Bahan dari Total", "icon": "🏺", "tag": "Adukan Keramik", "story": "Perajin gerabah menyiapkan adonan tanah liat dengan mencampurkan <strong>7 kg tanah liat</strong> dan <strong>2 kg air bersih</strong> setiap pagi.", "question": "Kalau total adonan yang sudah jadi hari ini beratnya <strong>54 kg</strong>, berapa kilogram <strong>air bersih</strong> yang tercampur di dalamnya?", "answer": 12, "unit": "kg", "hint": "Cari nilai 1 bagian dari total 7 + 2 = 9 bagian, lalu kalikan dengan bagian air bersih (2).", "steps": ["Total bagian dasar: 7 + 2 = 9 kg.", "Kelipatan total: 54 ÷ 9 = 6 kali.", "Air bersih yang tercampur: 2 × 6 = <strong>12 kg</strong>."]}, {"id": 24, "part": "Part 24", "type": "Tambahan / Selisih", "icon": "🥤", "tag": "Air Sirup", "story": "Untuk membuat minuman penyambut tamu, tim acara mencampurkan <strong>2 liter sirup cocopandan</strong> dan <strong>5 liter air mineral</strong>.", "question": "Hari ini mereka memakai <strong>8 liter sirup cocopandan</strong>, tetapi di galon baru tersedia <strong>11 liter air mineral</strong>. Berapa liter <strong>tambahan air mineral</strong> yang masih kurang?", "answer": 9, "unit": "liter", "hint": "Langkah 1: cari total air mineral yang seharusnya dipakai. Langkah 2: kurangi dengan 11 liter yang sudah tersedia.", "steps": ["Kelipatan sirup: 8 ÷ 2 = 4 kali.", "Total air mineral yang dibutuhkan: 5 × 4 = 20 liter.", "Tambahan air mineral yang kurang: 20 − 11 = <strong>9 liter</strong>."]}, {"id": 25, "part": "Part 25", "type": "Tambahan / Selisih", "icon": "🖌️", "tag": "Cat Abu-Abu", "story": "Sambil membersihkan kuas rol, siswa kelas 6 membuat cat abu-abu dari <strong>1 kg cat hitam</strong> dan <strong>4 kg cat putih</strong>.", "question": "Jika mereka memakai <strong>6 kg cat hitam</strong> dan saat ini baru memiliki <strong>10 kg cat putih</strong>, berapa kilogram <strong>cat putih lagi</strong> yang harus dibeli?", "answer": 14, "unit": "kg", "hint": "Jangan lupa mengurangi kebutuhan total cat putih dengan 10 kg yang sudah dimiliki!", "steps": ["Kelipatan cat hitam: 6 ÷ 1 = 6 kali.", "Kebutuhan cat putih seharusnya: 4 × 6 = 24 kg.", "Cat putih tambahan yang harus dibeli: 24 − 10 = <strong>14 kg</strong>."]}, {"id": 26, "part": "Part 26", "type": "Tambahan / Selisih", "icon": "🧱", "tag": "Plester Dinding", "story": "Untuk membuat plester dinding yang kuat, pekerja mencampurkan <strong>2 ember semen</strong> dan <strong>6 ember pasir</strong>.", "question": "Jika pekerja sudah menyiapkan <strong>24 ember pasir</strong>, berapa ember <strong>lebih banyak pasir dibanding semen</strong> dalam adukan tersebut?", "answer": 16, "unit": "ember", "hint": "Hitung dulu kebutuhan semen untuk 24 ember pasir, lalu cari selisih antara pasir dan semen.", "steps": ["Kelipatan pasir: 24 ÷ 6 = 4 kali.", "Kebutuhan semen: 2 × 4 = 8 ember.", "Selisih (lebih banyak pasir): 24 − 8 = <strong>16 ember</strong>."]}, {"id": 27, "part": "Part 27", "type": "Tambahan / Selisih", "icon": "🍿", "tag": "Camilan Pesta", "story": "Dina membuat toples camilan campuran dari <strong>4 bungkus kacang</strong> dan <strong>3 bungkus keripik</strong>.", "question": "Saat membuat versi besar dengan <strong>20 bungkus kacang</strong>, ternyata Dina baru membuka <strong>9 bungkus keripik</strong>. Berapa bungkus <strong>keripik lagi</strong> yang perlu ditambahkan?", "answer": 6, "unit": "bungkus", "hint": "Cari kebutuhan keripik seluruhnya terlebih dahulu, lalu kurangi dengan 9 bungkus yang sudah dibuka.", "steps": ["Kelipatan kacang: 20 ÷ 4 = 5 kali.", "Kebutuhan keripik seluruhnya: 3 × 5 = 15 bungkus.", "Keripik tambahan yang diperlukan: 15 − 9 = <strong>6 bungkus</strong>."]}, {"id": 28, "part": "Part 28", "type": "Tambahan / Selisih", "icon": "🥛", "tag": "Susu Cokelat", "story": "Rasa susu cokelat favorit Aldi dibuat dari campuran <strong>5 sendok susu bubuk</strong> dan <strong>2 sendok bubuk cokelat</strong>.", "question": "Jika dalam sebuah poci besar terdapat <strong>35 sendok campuran</strong> sesuai rasio itu, berapa sendok <strong>selisih susu bubuk dan bubuk cokelat</strong>?", "answer": 15, "unit": "sendok", "hint": "35 sendok adalah TOTAL campuran (5 + 2 = 7 bagian). Cari nilai 1 bagian, lalu kalikan dengan selisihnya (5 − 2).", "steps": ["Total bagian dasar: 5 + 2 = 7 sendok.", "Kelipatan total: 35 ÷ 7 = 5 kali.", "Selisih susu dan cokelat: (5 − 2) × 5 = 3 × 5 = <strong>15 sendok</strong>."]}, {"id": 29, "part": "Part 29", "type": "Tambahan / Selisih", "icon": "🌿", "tag": "Pupuk Kebun", "story": "Di kebun sekolah, pupuk organik diracik dari <strong>3 liter air kelapa</strong> dan <strong>1 liter cairan gula merah</strong>.", "question": "Apabila jumlah total pupuk yang dibuat hari ini adalah <strong>32 liter</strong>, berapa liter <strong>lebih banyak air kelapa daripada cairan gula merah</strong>?", "answer": 16, "unit": "liter", "hint": "Bagi 32 dengan total bagian (3 + 1 = 4) untuk mendapat kelipatan, lalu kalikan dengan selisih bagian (3 − 1).", "steps": ["Total bagian dasar: 3 + 1 = 4 liter.", "Kelipatan total: 32 ÷ 4 = 8 kali.", "Selisih air kelapa dan gula merah: (3 − 1) × 8 = <strong>16 liter</strong>."]}, {"id": 30, "part": "Part 30", "type": "Tambahan / Selisih", "icon": "🧪", "tag": "Cairan Pembersih", "story": "Sambil mencatat hasil di papan tulis, tim sains mencampurkan <strong>2 ml sabun cair</strong> dan <strong>6 ml air suling</strong> untuk satu botol kecil.", "question": "Jika mereka memakai <strong>18 ml air suling</strong> namun di gelas ukur baru ada <strong>2 ml sabun cair</strong>, berapa ml <strong>sabun cair tambahan</strong> yang harus dituangkan?", "answer": 4, "unit": "ml", "hint": "Cari dulu total sabun cair untuk 18 ml air suling, lalu kurangi dengan 2 ml yang sudah ada di gelas ukur.", "steps": ["Kelipatan air suling: 18 ÷ 6 = 3 kali.", "Total sabun cair yang dibutuhkan: 2 × 3 = 6 ml.", "Sabun cair tambahan yang diperlukan: 6 − 2 = <strong>4 ml</strong>."]}];
+
+    const state = {
+      currentIndex: 0,
+      filter: "all",
+      showSummary: false,
+      progress: QUESTIONS.map(() => ({
+        attempts: 0,
+        maxAttempts: 2,
+        status: "unanswered",
+        lastInput: "",
+        showHint: false,
+      })),
+    };
+
+    const els = {
+      navDots: document.getElementById("navDots"),
+      statProgress: document.getElementById("statProgress"),
+      statCorrect: document.getElementById("statCorrect"),
+      statWrong: document.getElementById("statWrong"),
+      progressFill: document.getElementById("progressFill"),
+      questionCard: document.getElementById("questionCard"),
+      summaryPanel: document.getElementById("summaryPanel"),
+      partText: document.getElementById("partText"),
+      topicTag: document.getElementById("topicTag"),
+      typeBadge: document.getElementById("typeBadge"),
+      attemptBadge: document.getElementById("attemptBadge"),
+      storyText: document.getElementById("storyText"),
+      questionText: document.getElementById("questionText"),
+      answerInput: document.getElementById("answerInput"),
+      unitLabel: document.getElementById("unitLabel"),
+      checkBtn: document.getElementById("checkBtn"),
+      hintBtn: document.getElementById("hintBtn"),
+      feedbackBox: document.getElementById("feedbackBox"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      counterText: document.getElementById("counterText"),
+      typeFilters: document.getElementById("typeFilters"),
+      toggleSummaryBtn: document.getElementById("toggleSummaryBtn"),
+      backToQuizBtn: document.getElementById("backToQuizBtn"),
+      resetBtn: document.getElementById("resetBtn"),
+      sumScore: document.getElementById("sumScore"),
+      sumCorrect: document.getElementById("sumCorrect"),
+      sumWrong: document.getElementById("sumWrong"),
+      sumLeft: document.getElementById("sumLeft"),
+    };
+
+    function getVisibleIndices() {
+      if (state.filter === "all") return QUESTIONS.map((_, i) => i);
+      return QUESTIONS
+        .map((q, i) => (q.type === state.filter ? i : -1))
+        .filter((i) => i !== -1);
+    }
+
+    function updateStats() {
+      const correct = state.progress.filter((p) => p.status === "correct").length;
+      const wrong = state.progress.filter((p) => p.status === "wrong").length;
+      const done = correct + wrong;
+      const pct = Math.round((done / QUESTIONS.length) * 100);
+      const score = Math.round((correct / QUESTIONS.length) * 100);
+
+      els.statProgress.textContent = `${done}/${QUESTIONS.length} Selesai`;
+      els.statCorrect.textContent = `Benar: ${correct}`;
+      els.statWrong.textContent = `Salah: ${wrong}`;
+      els.progressFill.style.width = `${pct}%`;
+
+      els.sumScore.textContent = score;
+      els.sumCorrect.textContent = correct;
+      els.sumWrong.textContent = wrong;
+      els.sumLeft.textContent = QUESTIONS.length - done;
+    }
+
+    function renderDots() {
+      const visible = getVisibleIndices();
+      els.navDots.innerHTML = "";
+      visible.forEach((idx) => {
+        const p = state.progress[idx];
+        const btn = document.createElement("button");
+        btn.className = "dot";
+        btn.textContent = QUESTIONS[idx].id;
+        if (idx === state.currentIndex && !state.showSummary) btn.classList.add("active");
+        if (p.status === "correct") btn.classList.add("done-correct");
+        else if (p.status === "wrong") btn.classList.add("done-wrong");
+        else if (p.status === "try1-wrong") btn.classList.add("in-progress");
+        btn.addEventListener("click", () => {
+          state.showSummary = false;
+          state.currentIndex = idx;
+          render();
+        });
+        els.navDots.appendChild(btn);
+      });
+    }
+
+    function renderFeedback(q, p) {
+      const box = els.feedbackBox;
+      box.className = "feedback";
+      box.innerHTML = "";
+
+      if (p.status === "correct") {
+        box.classList.add("show", "correct");
+        box.innerHTML = `<strong>Benar! Jawaban kamu tepat (${q.answer} ${q.unit}).</strong>` +
+          `<ol class="steps">${q.steps.map(s => `<li>${s}</li>`).join("")}</ol>`;
+      } else if (p.status === "wrong") {
+        box.classList.add("show", "wrong");
+        box.innerHTML = `<strong>Kesempatan habis.</strong> Jawaban yang benar adalah <strong>${q.answer} ${q.unit}</strong>.` +
+          `<ol class="steps">${q.steps.map(s => `<li>${s}</li>`).join("")}</ol>`;
+      } else if (p.status === "try1-wrong") {
+        box.classList.add("show", "wrong");
+        box.innerHTML = `<strong>Belum tepat, coba 1 kali lagi!</strong> Baca ulang apa yang ditanyakan dan abaikan angka pengecoh.` +
+          (p.showHint ? `<div style="margin-top:8px;"><strong>Petunjuk:</strong> ${q.hint}</div>` : "");
+      } else if (p.showHint) {
+        box.classList.add("show", "hint");
+        box.innerHTML = `<strong>Petunjuk:</strong> ${q.hint}`;
+      }
+    }
+
+    function render() {
+      updateStats();
+      renderDots();
+
+      if (state.showSummary) {
+        els.questionCard.style.display = "none";
+        els.summaryPanel.classList.add("show");
+        els.toggleSummaryBtn.classList.add("active");
+        return;
+      }
+
+      els.questionCard.style.display = "block";
+      els.summaryPanel.classList.remove("show");
+      els.toggleSummaryBtn.classList.remove("active");
+
+      const visible = getVisibleIndices();
+      if (!visible.includes(state.currentIndex)) {
+        state.currentIndex = visible[0];
+      }
+
+      const pos = visible.indexOf(state.currentIndex);
+      const q = QUESTIONS[state.currentIndex];
+      const p = state.progress[state.currentIndex];
+      const locked = p.status === "correct" || p.status === "wrong";
+      const displayAttempt = locked ? p.attempts : p.attempts + 1;
+
+      els.partText.textContent = `${q.icon} ${q.part}.`;
+      els.topicTag.textContent = `• ${q.tag}`;
+      els.typeBadge.textContent = q.type;
+      els.attemptBadge.textContent = `Attempt: ${displayAttempt}/${p.maxAttempts}`;
+      els.storyText.innerHTML = q.story;
+      els.questionText.innerHTML = q.question;
+      els.unitLabel.textContent = q.unit;
+      els.answerInput.value = p.lastInput;
+      els.answerInput.disabled = locked;
+      els.checkBtn.disabled = locked;
+      els.hintBtn.disabled = locked;
+
+      els.counterText.textContent = `Menampilkan ${pos + 1} dari ${visible.length} soal`;
+      els.prevBtn.disabled = pos === 0;
+      els.nextBtn.disabled = pos === visible.length - 1;
+
+      renderFeedback(q, p);
+    }
+
+    function checkAnswer() {
+      const q = QUESTIONS[state.currentIndex];
+      const p = state.progress[state.currentIndex];
+      if (p.status === "correct" || p.status === "wrong") return;
+
+      const raw = els.answerInput.value.trim();
+      if (raw === "") {
+        els.feedbackBox.className = "feedback show hint";
+        els.feedbackBox.innerHTML = "<strong>Masukkan angka dulu</strong> sebelum menekan Cek Jawaban.";
+        els.answerInput.focus();
+        return;
+      }
+
+      const num = Number(raw);
+      p.lastInput = raw;
+      p.attempts += 1;
+
+      if (num === q.answer) {
+        p.status = "correct";
+      } else if (p.attempts >= p.maxAttempts) {
+        p.status = "wrong";
+      } else {
+        p.status = "try1-wrong";
+      }
+
+      render();
+    }
+
+    els.checkBtn.addEventListener("click", checkAnswer);
+    els.answerInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkAnswer();
+    });
+
+    els.hintBtn.addEventListener("click", () => {
+      const p = state.progress[state.currentIndex];
+      p.showHint = true;
+      render();
+    });
+
+    els.prevBtn.addEventListener("click", () => {
+      const visible = getVisibleIndices();
+      const pos = visible.indexOf(state.currentIndex);
+      if (pos > 0) {
+        state.currentIndex = visible[pos - 1];
+        render();
+      }
+    });
+
+    els.nextBtn.addEventListener("click", () => {
+      const visible = getVisibleIndices();
+      const pos = visible.indexOf(state.currentIndex);
+      if (pos < visible.length - 1) {
+        state.currentIndex = visible[pos + 1];
+        render();
+      }
+    });
+
+    els.typeFilters.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        els.typeFilters.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.filter = chip.dataset.filter;
+        state.showSummary = false;
+        const visible = getVisibleIndices();
+        state.currentIndex = visible[0];
+        render();
+      });
+    });
+
+    els.toggleSummaryBtn.addEventListener("click", () => {
+      state.showSummary = !state.showSummary;
+      render();
+    });
+
+    els.backToQuizBtn.addEventListener("click", () => {
+      state.showSummary = false;
+      render();
+    });
+
+    els.resetBtn.addEventListener("click", () => {
+      state.progress = QUESTIONS.map(() => ({
+        attempts: 0,
+        maxAttempts: 2,
+        status: "unanswered",
+        lastInput: "",
+        showHint: false,
+      }));
+      state.currentIndex = 0;
+      state.showSummary = false;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

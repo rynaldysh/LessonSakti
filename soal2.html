@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Materi &amp; Latihan TKA Matematika SD — 60 Soal</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0d9488;
+      --accent-soft: #f0fdfa;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+      --err: #b91c1c;
+      --err-bg: #fef2f2;
+      --err-border: #fca5a5;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 18px 14px 48px;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; }
+
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 { font-size: clamp(19px, 3vw, 25px); font-weight: 700; line-height: 1.25; margin-bottom: 4px; }
+    .hero p { font-size: 13.5px; color: rgba(255, 255, 255, 0.92); }
+
+    .hero-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-box {
+      background: rgba(15, 23, 42, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .timer-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .timer-btn:hover { background: rgba(255, 255, 255, 0.32); }
+
+    .btn-ghost {
+      background: #ffffff;
+      color: #1e3a8a;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+
+    .mode-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .mode-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.16s ease;
+    }
+
+    .mode-btn:hover { color: var(--text); background: var(--surface-soft); }
+    .mode-btn.active {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0d9488 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+    }
+
+    .hidden { display: none !important; }
+
+    .materi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .materi-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .materi-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .materi-card p, .materi-card li {
+      font-size: 13.8px;
+      color: #334155;
+      line-height: 1.58;
+    }
+
+    .materi-card ul { padding-left: 18px; margin-top: 6px; }
+    .materi-card li + li { margin-top: 5px; }
+
+    .formula-pill {
+      display: inline-block;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: #1e3a8a;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin: 4px 0;
+    }
+
+    .tip-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 13.8px;
+      color: #451a03;
+    }
+    .tip-banner strong { display: block; margin-bottom: 4px; font-size: 14.5px; }
+
+    .nav-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover { border-color: var(--primary-border); background: var(--primary-soft); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+    }
+
+    .tab-num { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .tab-title { font-size: 13.5px; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .tab-btn.active .tab-num { color: rgba(255, 255, 255, 0.85); }
+    .tab-btn.active .tab-title { color: #ffffff; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-header h2 { font-size: clamp(17px, 2.5vw, 21px); font-weight: 700; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .score-pill {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: var(--surface-soft); }
+
+    .q-list { display: grid; gap: 16px; }
+
+    .q-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .q-card.is-correct { background: var(--ok-bg); border-color: var(--ok-border); }
+    .q-card.is-wrong { background: var(--err-bg); border-color: var(--err-border); }
+
+    .q-top { display: flex; gap: 12px; align-items: flex-start; }
+
+    .q-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-content { flex: 1; min-width: 0; }
+
+    .q-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      border-radius: 999px;
+      padding: 1px 8px;
+      margin-bottom: 6px;
+    }
+
+    .attempt-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      background: #e2e8f0;
+      border-radius: 999px;
+      padding: 1px 8px;
+      margin-left: 6px;
+    }
+
+    .q-text { font-size: 14.5px; color: var(--text); margin-bottom: 12px; }
+
+    .q-visual {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 12px;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .q-visual svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+    .mc-list { display: grid; gap: 8px; margin-bottom: 12px; }
+
+    .mc-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .mc-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .mc-btn.selected { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .mc-btn:disabled { opacity: 0.72; cursor: not-allowed; }
+
+    .mc-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .mc-btn.selected .mc-letter {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+    }
+
+    .q-action-row { display: flex; align-items: center; gap: 10px; }
+
+    .btn-check {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-check:hover { background: #334155; }
+    .btn-check:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .q-feedback { margin-top: 9px; font-size: 13.5px; font-weight: 600; display: none; }
+    .q-feedback.show { display: block; }
+    .q-feedback.ok { color: var(--ok); }
+    .q-feedback.err { color: var(--err); }
+
+    .mini-table {
+      border-collapse: collapse;
+      margin: 4px auto;
+      font-size: 13px;
+      background: #ffffff;
+    }
+    .mini-table th, .mini-table td {
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      text-align: center;
+    }
+    .mini-table th { background: var(--primary-soft); color: var(--primary); }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .nav-pills, .toolbar, .btn-ghost, .btn-check, .q-feedback { display: none !important; }
+      .panel { box-shadow: none; border: none; padding: 0; }
+      .q-card { break-inside: avoid; }
+    }
+
+    @media (max-width: 600px) {
+      .panel { padding: 16px 12px; }
+      .nav-pills { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="hero-badge">Persiapan TKA Matematika SD</span>
+        <h1>Materi &amp; 60 Soal TKA Matematika SD</h1>
+        <p>Pilih mode <b>Materi Belajar</b> untuk memahami konsep inti tiap elemen, atau pindah ke <b>Latihan 60 Soal</b> (maksimal 2 kesempatan per soal).</p>
+      </div>
+      <div class="hero-right">
+        <button type="button" class="btn-ghost" id="btnPrint">Cetak Soal</button>
+      </div>
+    </header>
+
+    <div class="mode-bar" role="tablist" aria-label="Pilih Mode Belajar">
+      <button type="button" class="mode-btn active" id="btnModeMateri">Materi Belajar (Ringkasan &amp; Contoh)</button>
+      <button type="button" class="mode-btn" id="btnModeSoal">Latihan 60 Soal (Pilihan Ganda)</button>
+    </div>
+
+    <section id="materiView">
+      <nav class="nav-pills" id="materiNavPills" aria-label="Pilih Elemen Materi"></nav>
+      <div class="panel">
+        <div class="panel-header">
+          <h2 id="materiTitle">Materi Elemen Bilangan</h2>
+          <button type="button" class="btn-primary" id="btnJumpToSoal">Kerjakan Soal Elemen Ini →</button>
+        </div>
+        <div id="materiBody"></div>
+      </div>
+    </section>
+
+    <section id="soalView" class="hidden">
+      <nav class="nav-pills" id="navPills" aria-label="Filter Elemen TKA"></nav>
+
+    <main class="panel">
+      <div class="panel-header">
+        <h2 id="panelTitle">Memuat...</h2>
+        <span class="score-pill" id="scorePill">Skor: 0 / 60</span>
+      </div>
+
+      <div class="toolbar">
+        <span style="font-size:13px; color:var(--muted);" id="panelDesc"></span>
+        <div class="toolbar-actions">
+          <button type="button" class="btn-primary" id="btnCheckAll">Koreksi Semua</button>
+          <button type="button" class="btn-outline" id="btnReset">Reset Jawaban</button>
+        </div>
+      </div>
+
+      <div class="q-list" id="qList"></div>
+    </main>
+    </section>
+  </div>
+
+  <script>
+    function svgWrap(w, h, inner) {
+      return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+    }
+
+    function drawFractionCircleSVG() {
+      const cx = 80, cy = 60, r = 46;
+      let slices = '';
+      for (let i = 0; i < 8; i++) {
+        const a1 = (i * 45 - 90) * Math.PI / 180;
+        const a2 = ((i + 1) * 45 - 90) * Math.PI / 180;
+        const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+        const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+        const fill = i < 4 ? '#3b82f6' : '#f1f5f9';
+        slices += `<path d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 0,1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${fill}" stroke="#1e3a8a" stroke-width="1.3"/>`;
+      }
+      return svgWrap(160, 120, slices);
+    }
+
+    function drawFractionGridSVG(cols, rows, shaded, color = '#2563eb') {
+      const cell = 24, W = cols * cell + 20, H = rows * cell + 20;
+      let out = '';
+      let idx = 0;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const fill = idx < shaded ? color : '#f1f5f9';
+          out += `<rect x="${10 + c * cell}" y="${10 + r * cell}" width="${cell}" height="${cell}" fill="${fill}" stroke="#1e3a8a" stroke-width="1.2"/>`;
+          idx++;
+        }
+      }
+      return svgWrap(W, H, out);
+    }
+
+    function drawFractionBarsSVG() {
+      let b1 = '', b2 = '';
+      for (let i = 0; i < 3; i++) b1 += `<rect x="${90 + i * 60}" y="18" width="60" height="24" fill="${i < 2 ? '#3b82f6' : '#f1f5f9'}" stroke="#1e3a8a" stroke-width="1.3"/>`;
+      for (let i = 0; i < 5; i++) b2 += `<rect x="${90 + i * 36}" y="58" width="36" height="24" fill="${i < 3 ? '#0d9488' : '#f1f5f9'}" stroke="#115e59" stroke-width="1.3"/>`;
+      return svgWrap(300, 98, `
+        <text x="78" y="34" text-anchor="end" font-size="13" font-weight="700" fill="#1e3a8a">Dina (2/3)</text>${b1}
+        <text x="78" y="74" text-anchor="end" font-size="13" font-weight="700" fill="#115e59">Raka (3/5)</text>${b2}
+      `);
+    }
+
+    function drawRectSVG(wLabel, hLabel) {
+      return svgWrap(260, 110, `
+        <rect x="45" y="16" width="160" height="72" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="125" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">${wLabel} × ${hLabel}</text>
+        <text x="125" y="103" text-anchor="middle" font-size="12" fill="#475569">panjang = ${wLabel}</text>
+        <text x="215" y="56" text-anchor="start" font-size="12" fill="#475569">${hLabel}</text>
+      `);
+    }
+
+    function drawTriangleSVG() {
+      return svgWrap(240, 115, `
+        <polygon points="40,92 200,92 120,22" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <line x1="120" y1="22" x2="120" y2="92" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="120" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">alas = 10 cm</text>
+        <text x="126" y="62" text-anchor="start" font-size="12" font-weight="700" fill="#0f766e">t = 6 cm</text>
+      `);
+    }
+
+    function drawLShapeSVG() {
+      return svgWrap(260, 145, `
+        <polygon points="50,25 130,25 130,65 200,65 200,115 50,115" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="90" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">4 cm</text>
+        <text x="136" y="48" text-anchor="start" font-size="11.5" font-weight="700" fill="#1e3a8a">3 cm</text>
+        <text x="165" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">6 cm</text>
+        <text x="208" y="94" text-anchor="start" font-size="11.5" font-weight="700" fill="#1e3a8a">3 cm</text>
+        <text x="125" y="133" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">10 cm</text>
+        <text x="42" y="74" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e3a8a">6 cm</text>
+      `);
+    }
+
+    function drawCompositeAreaSVG() {
+      return svgWrap(280, 130, `
+        <rect x="30" y="35" width="130" height="60" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <rect x="160" y="35" width="60" height="60" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="95" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">10 cm × 4 cm</text>
+        <text x="190" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">4 × 4</text>
+        <text x="95" y="112" text-anchor="middle" font-size="11.5" fill="#475569">10 cm</text>
+        <text x="190" y="112" text-anchor="middle" font-size="11.5" fill="#475569">4 cm</text>
+        <text x="228" y="69" text-anchor="start" font-size="11.5" fill="#475569">4 cm</text>
+      `);
+    }
+
+    function drawCubeStackSVG(grid) {
+      const R = grid.length, C = grid[0].length, s = 18, dx = s * 0.866, dy = s * 0.5;
+      let maxH = 1;
+      for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) maxH = Math.max(maxH, grid[r][c]);
+      const W = Math.max(200, (R + C) * dx + 56), H = (R + C) * dy + maxH * s + 28;
+      const ox = R * dx + (W - (R + C) * dx) / 2, oy = maxH * s + 14;
+      let out = '';
+      for (let r = 0; r < R; r++) {
+        for (let c = 0; c < C; c++) {
+          for (let z = 0; z < grid[r][c]; z++) {
+            const px = ox + (c - r) * dx, py = oy + (c + r) * dy - z * s;
+            const top = `${px},${py - s} ${px + dx},${py - s + dy} ${px},${py - s + 2 * dy} ${px - dx},${py - s + dy}`;
+            const left = `${px - dx},${py - s + dy} ${px},${py - s + 2 * dy} ${px},${py + 2 * dy} ${px - dx},${py + dy}`;
+            const right = `${px},${py - s + 2 * dy} ${px + dx},${py - s + dy} ${px + dx},${py + dy} ${px},${py + 2 * dy}`;
+            out += `<polygon points="${left}" fill="#cbd5e1" stroke="#334155" stroke-width="1"/>
+                    <polygon points="${right}" fill="#94a3b8" stroke="#334155" stroke-width="1"/>
+                    <polygon points="${top}" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1"/>`;
+          }
+        }
+      }
+      return svgWrap(W, H, out);
+    }
+
+    function drawCubeBoxSVG(L, W, H) {
+      const g = Array.from({ length: W }, () => Array(L).fill(H));
+      return drawCubeStackSVG(g);
+    }
+
+    function drawClockSVG() {
+      return svgWrap(130, 130, `
+        <circle cx="65" cy="65" r="52" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
+        <text x="65" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">12</text>
+        <text x="105" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">3</text>
+        <text x="65" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">6</text>
+        <text x="25" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">9</text>
+        <path d="M65,53 L77,53 L77,65" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+        <line x1="65" y1="65" x2="65" y2="28" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="65" y1="65" x2="96" y2="65" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="65" cy="65" r="4" fill="#0f172a"/>
+      `);
+    }
+
+    function drawBarChartSVG(title, data, maxY, stepY) {
+      let bars = '';
+      const chartH = 110;
+      for (let y = 0; y <= maxY; y += stepY) {
+        const py = 135 - (y / maxY) * chartH;
+        bars += `<line x1="48" y1="${py}" x2="350" y2="${py}" stroke="#e2e8f0" stroke-width="1"/>
+                 <text x="40" y="${py + 4}" text-anchor="end" font-size="11" fill="#64748b">${y}</text>`;
+      }
+      const spacing = 280 / data.length;
+      data.forEach((d, i) => {
+        const x = 62 + i * spacing;
+        const h = (d.val / maxY) * chartH;
+        const y = 135 - h;
+        bars += `<rect x="${x}" y="${y}" width="30" height="${h}" rx="3" fill="${d.col}"/>
+                 <text x="${x + 15}" y="${y - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${d.val}</text>
+                 <text x="${x + 15}" y="152" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">${d.name}</text>`;
+      });
+      return svgWrap(368, 165, `
+        <text x="190" y="16" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">${title}</text>
+        ${bars}
+        <polyline points="48,22 48,135 350,135" fill="none" stroke="#334155" stroke-width="1.5"/>
+      `);
+    }
+
+    function drawPictogramSVG(title, rows, iconColor = '#93c5fd', iconStroke = '#1d4ed8') {
+      const H = 48 + rows.length * 30;
+      let inner = `<text x="180" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">${title}</text>`;
+      rows.forEach((r, idx) => {
+        const y = 36 + idx * 30;
+        inner += `<text x="78" y="${y + 14}" text-anchor="end" font-size="12" font-weight="600" fill="#334155">${r.label}</text>`;
+        for (let i = 0; i < r.n; i++) {
+          const x = 92 + i * 32;
+          inner += `<rect x="${x}" y="${y}" width="20" height="16" rx="3" fill="${iconColor}" stroke="${iconStroke}" stroke-width="1.2"/>`;
+        }
+      });
+      return svgWrap(360, H, inner);
+    }
+
+    // ===== 60 SOAL TKA MATEMATIKA SD (21 BILANGAN + 21 GEOMETRI + 18 DATA) =====
+    const QUESTIONS = [
+      // === BILANGAN (1 - 21) ===
+      { id: 1, el: 'Bilangan', tag: 'Pecahan Senilai', text: 'Ibu memotong sebuah pizza menjadi 8 bagian sama besar. Sebanyak 4 potong diberikan kepada Sakti (bagian berwarna biru), sedangkan sisanya disimpan di kulkas. Pernyataan manakah yang paling tepat menggambarkan bagian pizza milik Sakti?', visual: drawFractionCircleSVG, options: ['Bagian Sakti senilai dengan 1/2 dari seluruh pizza', 'Bagian Sakti lebih sedikit dari 1/3 seluruh pizza', 'Bagian Sakti sama dengan 3/4 dari seluruh pizza', 'Bagian yang disimpan di kulkas lebih banyak daripada bagian Sakti'], ans: 0 },
+      { id: 2, el: 'Bilangan', tag: 'Membandingkan Pecahan', text: 'Dina dan Raka masing-masing memiliki pita sepanjang 1 meter. Dina memakai 2/3 bagian pitanya untuk menghias kado, sedangkan Raka memakai 3/5 bagian pitanya. Berdasarkan gambar di bawah, siapa yang memakai pita lebih banyak dan mengapa?', visual: drawFractionBarsSVG, options: ['Raka, karena penyebut 5 pada pecahan 3/5 lebih besar daripada 3', 'Dina, karena 2/3 bagian setara dengan 10/15 yang lebih besar dari 9/15', 'Raka, karena pembilang 3 pada 3/5 lebih besar daripada 2 pada 2/3', 'Keduanya sama panjang karena sama-sama menyisakan 1 bagian'], ans: 1 },
+      { id: 3, el: 'Bilangan', tag: 'Relasi Persen', text: 'Sebelum digunakan belajar daring, baterai tablet Sakti masih tersisa 3/4 dari kapasitas penuhnya. Jika status baterai tersebut ditampilkan dalam bentuk persen pada layar, manakah keterangan yang benar?', visual: null, options: ['Tersisa 34% dan sudah terpakai 66%', 'Tersisa 75% dan sudah terpakai 35%', 'Tersisa 75% dan sudah terpakai 25%', 'Tersisa 80% dan sudah terpakai 20%'], ans: 2 },
+      { id: 4, el: 'Bilangan', tag: 'Operasi Bilangan Cacah', text: 'Panitia bakti sosial membeli 3 kardus roti, setiap kardus berisi 12 bungkus roti. Sebanyak 6 bungkus roti disisihkan untuk petugas, lalu sisanya dibagikan sama rata kepada 6 anak. Pernyataan manakah yang benar?', visual: null, options: ['Setiap anak menerima 6 bungkus roti', 'Total roti yang dibagikan kepada anak-anak adalah 36 bungkus', 'Sisa roti setelah dibagikan kepada 6 anak masih ada 2 bungkus', 'Setiap anak menerima 5 bungkus roti'], ans: 3 },
+      { id: 5, el: 'Bilangan', tag: 'Operasi Pecahan', text: 'Ibu memiliki persediaan pita sepanjang 2,5 meter. Pita tersebut dipotong 0,75 meter untuk membungkus kado adik, lalu dipotong lagi 1,25 meter untuk hiasan kelas. Berapa sisa pita Ibu sekarang?', visual: null, options: ['Sisa pita Ibu adalah 0,5 meter atau setengah meter', 'Sisa pita Ibu masih 1,75 meter', 'Pita yang sudah terpakai seluruhnya hanya 1,5 meter', 'Pita Ibu habis tidak bersisa sama sekali'], ans: 0 },
+      { id: 6, el: 'Bilangan', tag: 'FPB', text: 'Bu Guru menyiapkan 12 permen jeruk dan 18 cokelat batangan untuk hadiah kuis. Kedua jenis makanan itu akan dikemas ke dalam beberapa kantong dengan jumlah permen dan cokelat sama banyak di tiap kantong. Berapa kantong paling banyak yang bisa dibuat?', visual: null, options: ['6 kantong, masing-masing berisi 3 permen dan 2 cokelat', '6 kantong, masing-masing berisi 2 permen dan 3 cokelat', '4 kantong, masing-masing berisi 3 permen dan 4 cokelat', '3 kantong, masing-masing berisi 4 permen dan 5 cokelat'], ans: 1 },
+      { id: 7, el: 'Bilangan', tag: 'KPK', text: 'Di taman kota, lampu A berkedip setiap 4 detik sekali, sedangkan lampu B berkedip setiap 6 detik sekali. Jika kedua lampu berkedip bersamaan pada pukul 19.00.00, kapan keduanya berkedip bersamaan lagi untuk kedua kalinya setelah pukul 19.00.00?', visual: null, options: ['Pukul 19.00.12, karena KPK dari 4 dan 6 adalah 12', 'Pukul 19.00.10, karena 4 + 6 = 10 detik', 'Pukul 19.00.24, karena kelipatan persekutuan keduanya setiap 12 detik', 'Pukul 19.00.48, karena 4 × 6 × 2 = 48 detik'], ans: 2 },
+      { id: 8, el: 'Bilangan', tag: 'Pecahan Senilai', text: 'Amati petak persegi panjang yang dibagi menjadi 10 bagian sama besar berikut. Bagian yang diarsir biru menggambarkan lahan yang sudah ditanami cabai. Pernyataan manakah yang benar?', visual: () => drawFractionGridSVG(5, 2, 6), options: ['Lahan yang ditanami cabai senilai dengan 3/5 bagian atau 60%', 'Lahan yang belum ditanami lebih luas daripada lahan cabai', 'Lahan cabai senilai dengan 2/5 bagian atau 40%', 'Seluruh lahan sudah terisi 3/4 bagian'], ans: 0 },
+      { id: 9, el: 'Bilangan', tag: 'Mengurutkan Pecahan', text: 'Tiga siswa mencatat lama waktu membaca buku dalam sehari: Siti membaca selama 3/4 jam, Budi selama 0,6 jam, dan Rina selama 70% dari 1 jam. Urutan siswa dari yang membaca paling sebentar ke paling lama adalah ...', visual: null, options: ['Siti, Rina, lalu Budi', 'Budi, Rina, lalu Siti', 'Rina, Budi, lalu Siti', 'Budi, Siti, lalu Rina'], ans: 1 },
+      { id: 10, el: 'Bilangan', tag: 'Persen & Diskon', text: 'Sebuah buku cerita dijual dengan harga Rp40.000 dan sedang mendapat diskon 25%. Jika Sakti membayar dengan selembar uang Rp50.000, berapakah uang kembalian yang seharusnya ia terima?', visual: null, options: ['Rp10.000, karena besar diskonnya adalah Rp10.000', 'Rp30.000, karena harga setelah diskon menjadi Rp30.000', 'Rp20.000, karena harga setelah diskon Rp30.000 dibayar Rp50.000', 'Rp15.000, karena diskon 25% sama dengan seperempat dari Rp50.000'], ans: 2 },
+      { id: 11, el: 'Bilangan', tag: 'Operasi Bilangan Cacah', text: 'Perpustakaan sekolah memiliki 4 rak buku, dan setiap rak berisi 25 buku cerita. Pada hari Senin, sebanyak 28 buku dipinjam siswa, lalu datang sumbangan 16 buku baru. Berapa banyak buku cerita di rak sekarang?', visual: null, options: ['72 buku, karena 28 buku sudah dipinjam siswa', '112 buku, karena ditambah 16 buku baru', '56 buku, karena dikurangi 28 dan 16 sekaligus', '88 buku, karena 100 dikurangi 28 lalu ditambah 16'], ans: 3 },
+      { id: 12, el: 'Bilangan', tag: 'Operasi Bilangan Cacah', text: 'Pak Tono memanen 120 buah mangga. Setelah diperiksa, 15 mangga ternyata busuk dan dibuang. Sisanya dimasukkan ke dalam kardus, masing-masing kardus berisi 15 buah mangga. Berapa kardus yang dibutuhkan Pak Tono?', visual: null, options: ['7 kardus, karena 105 mangga bagus dibagi 15 tiap kardus', '8 kardus, karena 120 dibagi 15 sama dengan 8', '9 kardus, karena 120 ditambah 15 lalu dibagi 15', '6 kardus, karena masih ada sisa 15 mangga di luar kardus'], ans: 0 },
+      { id: 13, el: 'Bilangan', tag: 'Operasi Desimal', text: 'Sebuah galon kecil berisi 3,5 liter air mineral. Air itu dituangkan ke dalam 2 botol minum yang masing-masing berkapasitas 0,75 liter, lalu diminum langsung 0,5 liter. Berapa liter air yang tersisa di galon?', visual: null, options: ['2,25 liter, karena baru dikurangi satu botol saja', '1,5 liter, karena total air yang keluar adalah 2 liter', '1,75 liter, karena 3,5 dikurangi 1,75', '2,0 liter, karena hanya dipakai 1,5 liter'], ans: 1 },
+      { id: 14, el: 'Bilangan', tag: 'Perkalian Pecahan', text: 'Untuk membuat 1 loyang kue bolu, Ibu membutuhkan 3/4 kg tepung terigu. Hari ini Ibu akan membuat 6 loyang kue bolu. Jika di dapur tersedia 5 kg tepung terigu, pernyataan manakah yang tepat?', visual: null, options: ['Tepung terigu kurang 0,5 kg karena butuh 5,5 kg', 'Tepung terigu habis tepat tanpa sisa', 'Tepung terigu tersisa 0,5 kg karena yang dipakai 4,5 kg', 'Tepung terigu tersisa 1,5 kg karena hanya butuh 3,5 kg'], ans: 2 },
+      { id: 15, el: 'Bilangan', tag: 'Pembagian Pecahan', text: 'Sakti memiliki seutas tali sepanjang 3/4 meter. Tali tersebut dipotong menjadi 3 bagian yang sama panjang untuk mengikat tiga kardus. Berapa sentimeter panjang setiap potongan tali?', visual: null, options: ['75 cm, karena 3/4 meter sama dengan 75 cm', '50 cm, karena 3/4 dibagi 3 adalah 1/2 meter', '15 cm, karena 75 cm dibagi 5', '25 cm, karena 3/4 meter dibagi 3 sama dengan 1/4 meter'], ans: 3 },
+      { id: 16, el: 'Bilangan', tag: 'FPB Penalaran', text: 'Panitia menyiapkan 24 buku tulis dan 36 pensil untuk dibagikan kepada anak yatim. Setiap anak harus menerima jumlah buku tulis dan pensil yang sama banyak. Berapa jumlah anak paling banyak yang bisa menerima paket tersebut?', visual: null, options: ['12 anak, masing-masing mendapat 2 buku dan 3 pensil', '6 anak, masing-masing mendapat 4 buku dan 6 pensil', '12 anak, masing-masing mendapat 3 buku dan 2 pensil', '24 anak, masing-masing mendapat 1 buku dan 2 pensil'], ans: 0 },
+      { id: 17, el: 'Bilangan', tag: 'KPK & Kalender', text: 'Sakti berlatih renang setiap 4 hari sekali, sedangkan Dika setiap 5 hari sekali. Jika mereka berenang bersama pada tanggal 1 Desember, pada tanggal berapa mereka akan berenang bersama lagi?', visual: null, options: ['Tanggal 20 Desember, karena KPK dari 4 dan 5 adalah 20', 'Tanggal 21 Desember, karena 20 hari setelah tanggal 1 Desember', 'Tanggal 10 Desember, karena 1 + 4 + 5 = 10', 'Tanggal 25 Desember, karena 4 × 6 + 1 = 25'], ans: 1 },
+      { id: 18, el: 'Bilangan', tag: 'KPK 3 Bilangan', text: 'Tiga lampu hias berkedip teratur: lampu merah tiap 3 detik, kuning tiap 4 detik, dan hijau tiap 6 detik. Jika ketiganya menyala bersama pada pukul 07.00.00, kapan ketiganya menyala bersama lagi?', visual: null, options: ['Pukul 07.00.24, karena 4 × 6 = 24 detik', 'Pukul 07.00.13, karena 3 + 4 + 6 = 13 detik', 'Pukul 07.00.12, karena KPK dari 3, 4, dan 6 adalah 12 detik', 'Pukul 07.00.72, karena 3 × 4 × 6 = 72 detik'], ans: 2 },
+      { id: 19, el: 'Bilangan', tag: 'Perbandingan Harga', text: 'Toko A menjual sebuah tas seharga Rp80.000 dengan diskon 10%. Toko B menjual tas yang sama seharga Rp75.000 tanpa diskon. Jika ingin berhemat, toko mana yang sebaiknya dipilih?', visual: null, options: ['Toko B, karena harga awalnya lebih murah Rp5.000', 'Keduanya sama saja harganya setelah dihitung', 'Toko A, karena harga setelah diskon menjadi Rp70.000', 'Toko A, karena harga setelah diskon Rp72.000 atau lebih murah Rp3.000'], ans: 3 },
+      { id: 20, el: 'Bilangan', tag: 'Pecahan Bagian Sisa', text: 'Uang saku Sakti minggu ini adalah Rp20.000. Sebanyak 1/4 bagian dipakai membeli jajan, 2/5 bagian ditabung, dan sisanya dipakai membeli alat tulis. Berapa rupiah uang yang dipakai untuk membeli alat tulis?', visual: null, options: ['Rp7.000, karena jajan Rp5.000 dan ditabung Rp8.000', 'Rp5.000, karena 1/4 dari Rp20.000 adalah Rp5.000', 'Rp8.000, karena 2/5 dari Rp20.000 adalah Rp8.000', 'Rp13.000, karena jumlah uang yang sudah terpakai Rp13.000'], ans: 0 },
+      { id: 21, el: 'Bilangan', tag: 'Operasi Campuran', text: 'Dalam sebuah kuis matematika terdiri dari 25 soal. Jawaban benar diberi skor 4, jawaban salah dikurangi 1, dan tidak dijawab mendapat 0. Jika Andi menjawab 20 soal benar, 3 soal salah, dan sisanya tidak dijawab, berapa skor akhir Andi?', visual: null, options: ['80, karena 20 soal benar dikali 4', '77, karena 80 poin dikurangi 3 poin dari jawaban salah', '75, karena 25 dikurangi 5 soal yang tidak benar', '83, karena 80 ditambah 3 poin'], ans: 1 },
+
+      // === GEOMETRI & PENGUKURAN (22 - 42) ===
+      { id: 22, el: 'Geometri & Pengukuran', tag: 'Satuan Panjang', text: 'Sakti mengukur panjang meja belajarnya dan memperoleh hasil 1,5 meter. Ia ingin menempelkan stiker tepi meja sepanjang 120 cm pada sisi depan meja tersebut. Manakah pernyataan yang benar?', visual: null, options: ['Panjang meja 150 cm, sehingga masih ada 30 cm tepi meja yang tidak tertutup stiker', 'Panjang meja 150 cm, sehingga stikernya kelebihan 30 cm', 'Panjang meja 15 cm, sehingga stiker tidak muat ditempel', 'Panjang meja 1.500 cm, sehingga dibutuhkan 10 buah stiker lagi'], ans: 0 },
+      { id: 23, el: 'Geometri & Pengukuran', tag: 'Satuan Volume', text: 'Sebuah teko berisi 2 liter air teh manis. Seluruh air teh itu dituangkan ke dalam gelas-gelas kecil berkapasitas 250 ml. Jika 5 gelas sudah diminum oleh tamu, berapa gelas air teh yang masih tersisa?', visual: null, options: ['Tersisa 5 gelas, karena 2 liter sama dengan 10 gelas', 'Tersisa 3 gelas, karena total seluruhnya ada 8 gelas', 'Tersisa 8 gelas, karena 2 liter sama dengan 2.000 ml', 'Air teh habis karena 2 liter lebih sedikit dari 5 × 250 ml'], ans: 1 },
+      { id: 24, el: 'Geometri & Pengukuran', tag: 'Keliling Bangun Datar', text: 'Pak Budi akan memasang pagar kawat di sekeliling kebun berbentuk persegi panjang berukuran 8 m × 5 m. Jika di salah satu sisi lebarnya disisakan celah pintu selebar 2 meter tanpa kawat, berapa meter kawat yang dibutuhkan?', visual: () => drawRectSVG('8 m', '5 m'), options: ['26 meter, karena keliling persegi panjang adalah 2 × (8 + 5)', '38 meter, karena luas kebun 40 m² dikurangi pintu 2 meter', '24 meter, karena keliling kebun 26 meter dikurangi celah pintu 2 meter', '22 meter, karena kedua sisi lebar dikurangi masing-masing 2 meter'], ans: 2 },
+      { id: 25, el: 'Geometri & Pengukuran', tag: 'Luas Segitiga', text: 'Kertas origami berbentuk segitiga memiliki alas 10 cm dan tinggi 6 cm seperti pada gambar. Jika Sakti membuat 3 buah hiasan segitiga yang ukurannya sama persis, berapa total luas kertas yang digunakan?', visual: drawTriangleSVG, options: ['30 cm², karena setengah dari 10 × 6 adalah 30', '180 cm², karena luas 1 segitiga adalah 60 cm² dikalikan 3', '48 cm², karena keliling segitiga dikalikan 3', '90 cm², karena luas 1 segitiga adalah 30 cm² dikalikan 3'], ans: 3 },
+      { id: 26, el: 'Geometri & Pengukuran', tag: 'Volume Balok', text: 'Susunan kubus satuan pada gambar membentuk balok utuh berukuran panjang 4, lebar 2, dan tinggi 3 kubus. Jika lapisan paling atas diambil seluruhnya, berapa banyak kubus satuan yang tersisa?', visual: () => drawCubeBoxSVG(4, 2, 3), options: ['16 kubus satuan, karena 24 kubus dikurangi 8 kubus di lapisan atas', '24 kubus satuan, karena semua kubus masih utuh', '12 kubus satuan, karena setengah dari balok diambil', '8 kubus satuan, karena hanya tersisa 1 lapisan saja'], ans: 0 },
+      { id: 27, el: 'Geometri & Pengukuran', tag: 'Kecepatan & Waktu', text: 'Ayah berangkat ke kantor mengendarai sepeda motor pukul 06.30 dan tiba di kantor pukul 08.00 tanpa berhenti. Jika jarak rumah ke kantor adalah 60 km, berapakah kecepatan rata-rata motor Ayah?', visual: null, options: ['30 km/jam, karena waktu tempuhnya 2 jam', '40 km/jam, karena waktu tempuhnya 1,5 jam', '60 km/jam, karena jarak yang ditempuh 60 km', '90 km/jam, karena 60 km dikalikan 1,5 jam'], ans: 1 },
+      { id: 28, el: 'Geometri & Pengukuran', tag: 'Besar Sudut', text: 'Pada pukul 03.00 tepat, jarum panjang menunjuk angka 12 dan jarum pendek menunjuk angka 3 seperti pada gambar. Pernyataan manakah yang benar mengenai sudut terkecil yang terbentuk?', visual: drawClockSVG, options: ['Sudut terkecilnya adalah 45° yang termasuk sudut lancip', 'Sudut terkecilnya adalah 180° yang disebut sudut lurus', 'Sudut terkecilnya adalah 90° yang disebut sudut siku-siku', 'Kedua jarum membentuk sudut tumpul lebih dari 120°'], ans: 2 },
+      { id: 29, el: 'Geometri & Pengukuran', tag: 'Satuan Berat', text: 'Sebuah truk mengangkut 2 ton beras dan 5 kuintal gula pasir ke gudang. Jika daya angkut maksimal truk adalah 3.000 kg, apakah muatan tersebut masih aman?', visual: null, options: ['Tidak aman, karena total muatan 7.000 kg melebihi batas', 'Aman, karena total muatannya 2.500 kg atau masih tersisa ruang 500 kg', 'Pas tepat di batas maksimal 3.000 kg tanpa sisa ruang', 'Tidak aman, karena 2 ton sama dengan 2.000 kuintal'], ans: 1 },
+      { id: 30, el: 'Geometri & Pengukuran', tag: 'Satuan Waktu', text: 'Sakti mulai menonton film edukasi di bioskop pada pukul 14.15 dan film tersebut berakhir pada pukul 16.05 tanpa jeda iklan. Berapa menit lama durasi film tersebut?', visual: null, options: ['110 menit, karena film berlangsung selama 1 jam 50 menit', '150 menit, karena 16.05 dikurangi 14.15 adalah 1 jam 90 menit', '100 menit, karena dari pukul 14.15 ke 16.05 hanya 1 jam 40 menit', '90 menit, karena sama dengan satu setengah jam'], ans: 0 },
+      { id: 31, el: 'Geometri & Pengukuran', tag: 'Konversi Panjang', text: 'Ibu mempunyai pita merah sepanjang 2,4 meter dan pita biru sepanjang 18 dm. Kedua pita tersebut akan dibandingkan panjangnya. Pernyataan manakah yang benar?', visual: null, options: ['Pita biru lebih panjang 15,6 meter daripada pita merah', 'Kedua pita sama panjang karena 2,4 m setara dengan 18 dm', 'Pita merah lebih panjang 60 cm daripada pita biru', 'Pita merah lebih pendek 6 cm daripada pita biru'], ans: 2 },
+      { id: 32, el: 'Geometri & Pengukuran', tag: 'Keliling Segi Banyak', text: 'Sebuah taman bermain berbentuk huruf L dengan ukuran sisi-sisinya seperti pada gambar. Jika akan dipasang lampu hias di sepanjang tepi keliling taman, berapa meter panjang tepi yang harus dipasangi lampu?', visual: drawLShapeSVG, options: ['26 meter, karena hanya sisi luar yang panjang yang dihitung', '29 meter, karena 10 + 6 + 4 + 3 + 6', '36 meter, karena dianggap persegi panjang penuh 10 × 6', '32 meter, karena jumlah keenam sisinya 10 + 6 + 4 + 3 + 6 + 3'], ans: 3 },
+      { id: 33, el: 'Geometri & Pengukuran', tag: 'Luas Bangun Gabungan', text: 'Lantai ruang tamu terdiri dari dua bagian yang menempel: persegi panjang 10 m × 4 m dan persegi 4 m × 4 m seperti gambar. Berapa m² luas seluruh lantai ruang tamu tersebut?', visual: drawCompositeAreaSVG, options: ['56 m², karena gabungan luas 40 m² dan 16 m²', '40 m², karena hanya bagian persegi panjang yang dihitung', '64 m², karena dianggap persegi panjang 14 m × 4 m', '48 m², karena keliling bangun digabung'], ans: 0 },
+      { id: 34, el: 'Geometri & Pengukuran', tag: 'Luas dari Keliling', text: 'Sebuah kebun berbentuk persegi memiliki keliling 48 meter. Pemilik kebun ingin menanami seluruh permukaan kebun itu dengan rumput taman. Berapa m² luas rumput yang dibutuhkan?', visual: null, options: ['48 m², karena luasnya sama dengan keliling kebun', '144 m², karena panjang sisi kebun 12 meter (12 × 12)', '192 m², karena 48 dikalikan 4 sisi', '96 m², karena setengah dari 192 m²'], ans: 1 },
+      { id: 35, el: 'Geometri & Pengukuran', tag: 'Volume Kubus (Liter)', text: 'Sebuah akuarium berbentuk kubus memiliki panjang rusuk bagian dalam 50 cm. Jika akuarium diisi air hingga penuh (ingat: 1 liter = 1.000 cm³), berapa liter air yang diperlukan?', visual: () => drawCubeBoxSVG(2, 2, 2), options: ['250 liter, karena 50 × 5 = 250', '150 liter, karena kubus memiliki 3 rusuk berukuran 50 cm', '125 liter, karena 125.000 cm³ dibagi 1.000', '12,5 liter, karena 125.000 dibagi 10.000'], ans: 2 },
+      { id: 36, el: 'Geometri & Pengukuran', tag: 'Konstruksi Kubus & Balok', text: 'Amati susunan kubus satuan berikut: bagian bawah adalah balok 4 × 2 × 2, lalu di bagian atas kirinya ditumpuk 2 kubus satuan lagi. Berapa jumlah seluruh kubus satuannya?', visual: () => drawCubeStackSVG([[3, 2, 2, 2], [3, 2, 2, 2]]), options: ['16 kubus satuan, karena hanya balok 4 × 2 × 2 yang dihitung', '18 kubus satuan, karena bagian bawah 16 kubus ditambah 2 kubus di atas', '20 kubus satuan, karena semua kolom tingginya dianggap 3', '24 kubus satuan, karena 4 × 2 × 3 = 24'], ans: 1 },
+      { id: 37, el: 'Geometri & Pengukuran', tag: 'Visualisasi Spasial (Atas)', text: 'Susunan kubus berbentuk L di lantai memiliki 3 kubus ke samping dan 2 kubus ke belakang, lalu salah satu pojoknya ditumpuk 3 tingkat ke atas. Jika dilihat tepat dari atas (Tampak Atas), berapa kotak persegi yang terlihat?', visual: () => drawCubeStackSVG([[3, 0, 0], [1, 1, 1]]), options: ['6 kotak, karena tinggi tumpukan ikut terlihat dari atas', '3 kotak, karena hanya baris depan yang terlihat', '4 kotak, karena tumpukan ke atas tidak menambah luas alas tampak atas', '7 kotak, karena seluruh kubus satuan terlihat semua'], ans: 2 },
+      { id: 38, el: 'Geometri & Pengukuran', tag: 'Visualisasi Spasial (Depan)', text: 'Sebuah tangga kubus disusun dari kiri ke kanan dengan tinggi berturut-turut 1, 3, dan 2 kubus seperti gambar. Jika dilihat lurus dari arah depan (Tampak Depan), pernyataan mana yang benar?', visual: () => drawCubeStackSVG([[1, 3, 2]]), options: ['Terlihat 3 kotak mendatar saja', 'Terlihat 5 kotak karena kolom tertinggi tertutup', 'Terlihat 9 kotak membentuk persegi 3 × 3', 'Terlihat 6 kotak persegi dengan tinggi kolom 1, 3, dan 2'], ans: 3 },
+      { id: 39, el: 'Geometri & Pengukuran', tag: 'Jarak Tempuh', text: 'Sebuah bus antar kota melaju dengan kecepatan rata-rata 60 km/jam selama 2 jam 30 menit tanpa berhenti. Berapa km jarak yang berhasil ditempuh bus tersebut?', visual: null, options: ['150 km, karena 60 km/jam dikalikan 2,5 jam', '120 km, karena hanya 2 jam yang dihitung', '180 km, karena dibulatkan menjadi 3 jam', '90 km, karena 60 + 30 = 90'], ans: 0 },
+      { id: 40, el: 'Geometri & Pengukuran', tag: 'Waktu Tiba', text: 'Jarak kota A ke kota B adalah 120 km. Pak Ahmad berangkat dari kota A pukul 07.00 mengendarai mobil dengan kecepatan rata-rata 40 km/jam. Pukul berapakah Pak Ahmad tiba di kota B?', visual: null, options: ['Pukul 09.00, karena waktu tempuhnya 2 jam', 'Pukul 10.00, karena waktu tempuhnya 3 jam (120 ÷ 40)', 'Pukul 11.00, karena waktu tempuhnya 4 jam', 'Pukul 09.30, karena waktu tempuhnya 2,5 jam'], ans: 1 },
+      { id: 41, el: 'Geometri & Pengukuran', tag: 'Sudut Segitiga', text: 'Sebuah rambu lalu lintas berbentuk segitiga sama sisi memiliki tiga sudut yang sama besar. Mengingat jumlah ketiga sudut pada setiap segitiga adalah 180°, berapakah besar tiap sudut pada rambu tersebut?', visual: null, options: ['90° dan termasuk sudut siku-siku', '45° dan termasuk sudut lancip', '60° dan termasuk sudut lancip', '120° dan termasuk sudut tumpul'], ans: 2 },
+      { id: 42, el: 'Geometri & Pengukuran', tag: 'Penaksiran Ukuran', text: 'Berat 1 buah apel berukuran sedang kira-kira 150 gram. Ibu membeli 12 buah apel yang ukurannya hampir sama di pasar. Taksiran berat seluruh apel yang dibeli Ibu paling mendekati ...', visual: null, options: ['500 gram atau 0,5 kg', '1,2 kg karena ada 12 buah apel', '3 kg karena lebih dari 20 buah', '1,8 kg atau 1.800 gram'], ans: 3 },
+
+      // === DATA (43 - 60) ===
+      { id: 43, el: 'Data', tag: 'Soal Grup • Diagram Batang', text: 'Bu Guru mendata buah kesukaan seluruh siswa kelas 6 dan menyajikannya dalam diagram batang berikut. Jika setiap siswa hanya memilih 1 buah, pernyataan manakah yang sesuai dengan diagram?', visual: () => drawBarChartSVG('Buah Kesukaan Siswa Kelas 6', [{name:'Mangga',val:10,col:'#2563eb'},{name:'Apel',val:6,col:'#0d9488'},{name:'Jeruk',val:8,col:'#f59e0b'},{name:'Pisang',val:4,col:'#e11d48'}], 10, 2), options: ['Buah yang paling banyak disukai adalah Mangga, yaitu sebanyak 10 siswa', 'Siswa yang menyukai Apel lebih banyak daripada yang menyukai Jeruk', 'Jumlah siswa yang menyukai Pisang dan Jeruk adalah 10 siswa', 'Total seluruh siswa yang didata pada diagram adalah 24 siswa'], ans: 0 },
+      { id: 44, el: 'Data', tag: 'Soal Grup • Penalaran Data', text: 'Masih berdasarkan diagram batang buah kesukaan kelas 6 di atas, Bu Guru ingin membeli buah untuk acara kelas. Jika siswa penyuka Pisang dan Apel digabung menjadi satu kelompok, bagaimana perbandingannya dengan penyuka Mangga?', visual: () => drawBarChartSVG('Buah Kesukaan Siswa Kelas 6', [{name:'Mangga',val:10,col:'#2563eb'},{name:'Apel',val:6,col:'#0d9488'},{name:'Jeruk',val:8,col:'#f59e0b'},{name:'Pisang',val:4,col:'#e11d48'}], 10, 2), options: ['Gabungan Pisang dan Apel lebih banyak 2 siswa daripada Mangga', 'Jumlahnya sama banyak, yaitu sama-sama 10 siswa', 'Penyuka Mangga masih lebih banyak 4 siswa daripada gabungan keduanya', 'Jumlahnya sama dengan penyuka Jeruk yaitu 8 siswa'], ans: 1 },
+      { id: 45, el: 'Data', tag: 'Soal Grup • Tabel Frekuensi', text: 'Tabel berikut mencatat hasil ulangan Matematika kelas 6. Jika syarat ketuntasan minimal (KKM) adalah nilai 8, berapa banyak siswa yang sudah tuntas dan yang belum tuntas?', visual: () => `<table class="mini-table"><thead><tr><th>Nilai</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><td><b>Banyak Siswa</b></td><td>4</td><td>7</td><td>5</td><td>4</td></tr></tbody></table>`, options: ['9 siswa sudah tuntas dan 11 siswa belum tuntas', '7 siswa sudah tuntas karena mendapat nilai tepat 8', '16 siswa sudah tuntas dan 4 siswa belum tuntas', 'Seluruh 20 siswa sudah tuntas karena nilainya di atas 6'], ans: 2 },
+      { id: 46, el: 'Data', tag: 'Soal Grup • Persentase Data', text: 'Dari tabel hasil ulangan yang sama di bawah, guru akan memberikan hadiah bagi siswa yang mendapat nilai lebih dari 8. Berapa persen siswa yang berhak menerima hadiah tersebut?', visual: () => `<table class="mini-table"><thead><tr><th>Nilai</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><td><b>Banyak Siswa</b></td><td>4</td><td>7</td><td>5</td><td>4</td></tr></tbody></table>`, options: ['20%, karena hanya ada 4 siswa yang mendapat nilai 10', '55%, karena 11 dari 20 siswa mendapat nilai 7 atau 8', '80%, karena 16 dari 20 siswa mendapat nilai di atas 7', '45%, karena 9 dari 20 siswa mendapat nilai 9 atau 10'], ans: 3 },
+      { id: 47, el: 'Data', tag: 'Soal Grup • Piktogram', text: 'Koperasi sekolah mencatat penjualan buku tulis selama tiga hari dalam bentuk piktogram berikut (1 gambar mewakili 5 buku). Pernyataan manakah yang benar tentang penjualan hari Selasa?', visual: () => drawPictogramSVG('Penjualan Buku (1 gambar = 5 buku)', [{label:'Senin',n:3},{label:'Selasa',n:4},{label:'Rabu',n:2}]), options: ['Terjual 20 buku, atau 5 buku lebih banyak daripada hari Senin', 'Terjual 4 buku, karena hanya ada 4 gambar buku', 'Terjual 20 buku, atau dua kali lipat lebih banyak daripada hari Senin', 'Terjual 15 buku, sama banyaknya dengan penjualan hari Rabu'], ans: 0 },
+      { id: 48, el: 'Data', tag: 'Soal Grup • Penalaran Piktogram', text: 'Masih melihat piktogram penjualan buku di atas (1 gambar = 5 buku). Jika harga 1 buku tulis adalah Rp3.000, berapakah selisih hasil penjualan hari Selasa dan hari Rabu?', visual: () => drawPictogramSVG('Penjualan Buku (1 gambar = 5 buku)', [{label:'Senin',n:3},{label:'Selasa',n:4},{label:'Rabu',n:2}]), options: ['Rp6.000, karena selisih gambarnya hanya 2', 'Rp30.000, karena selisihnya adalah 10 buku (2 gambar)', 'Rp60.000, karena penjualan hari Selasa sebesar Rp60.000', 'Rp45.000, karena selisihnya 15 buku'], ans: 1 },
+      { id: 49, el: 'Data', tag: 'Soal Grup • Pengunjung Perpus', text: 'Perpustakaan daerah mencatat jumlah pengunjung selama lima hari kerja dalam diagram batang di bawah. Pernyataan manakah yang benar mengenai selisih pengunjung paling sepi dan paling ramai?', visual: () => drawBarChartSVG('Pengunjung Perpustakaan (Orang)', [{name:'Sen',val:25,col:'#64748b'},{name:'Sel',val:40,col:'#2563eb'},{name:'Rab',val:35,col:'#0d9488'},{name:'Kam',val:30,col:'#f59e0b'},{name:'Jum',val:50,col:'#1d4ed8'}], 50, 10), options: ['Selisihnya 20 orang antara hari Kamis dan Jumat', 'Selisihnya 25 orang antara hari Senin (25) dan Jumat (50)', 'Selisihnya 15 orang antara hari Senin dan Selasa', 'Hari paling sepi adalah hari Kamis dengan 30 pengunjung'], ans: 1 },
+      { id: 50, el: 'Data', tag: 'Soal Grup • Total Pengunjung', text: 'Masih berdasarkan diagram batang pengunjung perpustakaan di bawah. Jika setiap pengunjung mendapat 1 kupon undian buku, berapa banyak kupon undian yang keluar selama 5 hari tersebut?', visual: () => drawBarChartSVG('Pengunjung Perpustakaan (Orang)', [{name:'Sen',val:25,col:'#64748b'},{name:'Sel',val:40,col:'#2563eb'},{name:'Rab',val:35,col:'#0d9488'},{name:'Kam',val:30,col:'#f59e0b'},{name:'Jum',val:50,col:'#1d4ed8'}], 50, 10), options: ['170 kupon, karena rata-ratanya 34 orang', '150 kupon, karena 30 × 5 = 150', '180 kupon, karena 25 + 40 + 35 + 30 + 50 = 180', '190 kupon, karena hari Jumat paling ramai'], ans: 2 },
+      { id: 51, el: 'Data', tag: 'Soal Grup • Rata-Rata', text: 'Dari data pengunjung perpustakaan yang sama (total 180 orang dalam 5 hari), berapakah rata-rata pengunjung per hari selama lima hari kerja tersebut?', visual: () => drawBarChartSVG('Pengunjung Perpustakaan (Orang)', [{name:'Sen',val:25,col:'#64748b'},{name:'Sel',val:40,col:'#2563eb'},{name:'Rab',val:35,col:'#0d9488'},{name:'Kam',val:30,col:'#f59e0b'},{name:'Jum',val:50,col:'#1d4ed8'}], 50, 10), options: ['30 pengunjung, karena angka yang paling tengah adalah 30', '35 pengunjung, karena hari Rabu berjumlah 35', '40 pengunjung, karena 180 dibagi 4,5', '36 pengunjung, karena 180 pengunjung dibagi 5 hari'], ans: 3 },
+      { id: 52, el: 'Data', tag: 'Soal Grup • Tabel Olahraga', text: 'Tabel berikut menunjukkan pilihan ekstrakurikuler olahraga dari 40 siswa. Jika data tersebut diubah ke bentuk persentase, berapa persen siswa yang memilih Sepak Bola?', visual: () => `<table class="mini-table"><thead><tr><th>Olahraga</th><th>Sepak Bola</th><th>Bulutangkis</th><th>Renang</th><th>Basket</th></tr></thead><tbody><tr><td><b>Siswa</b></td><td>14</td><td>10</td><td>8</td><td>8</td></tr></tbody></table>`, options: ['35%, karena 14 dari 40 siswa setara dengan 35/100', '14%, karena jumlah siswanya 14 anak', '25%, karena Bulutangkis berjumlah 10 anak', '40%, karena total seluruh siswanya 40 anak'], ans: 0 },
+      { id: 53, el: 'Data', tag: 'Soal Grup • Perbandingan Tabel', text: 'Berdasarkan tabel olahraga 40 siswa di bawah, pernyataan manakah yang paling tepat mengenai peminat Renang dan Basket?', visual: () => `<table class="mini-table"><thead><tr><th>Olahraga</th><th>Sepak Bola</th><th>Bulutangkis</th><th>Renang</th><th>Basket</th></tr></thead><tbody><tr><td><b>Siswa</b></td><td>14</td><td>10</td><td>8</td><td>8</td></tr></tbody></table>`, options: ['Peminat Renang lebih banyak daripada peminat Basket', 'Keduanya sama banyak, yaitu masing-masing 20% dari seluruh siswa', 'Gabungan peminat Renang dan Basket lebih sedikit dari Sepak Bola', 'Masing-masing cabang diminati oleh 10% siswa'], ans: 1 },
+      { id: 54, el: 'Data', tag: 'Soal Grup • Penalaran Tabel', text: 'Masih dari tabel olahraga 40 siswa di atas. Jika peminat Renang dan Basket digabung menjadi satu tim latihan bersama, bagaimana perbandingannya dengan peminat Sepak Bola?', visual: () => `<table class="mini-table"><thead><tr><th>Olahraga</th><th>Sepak Bola</th><th>Bulutangkis</th><th>Renang</th><th>Basket</th></tr></thead><tbody><tr><td><b>Siswa</b></td><td>14</td><td>10</td><td>8</td><td>8</td></tr></tbody></table>`, options: ['Sepak Bola tetap lebih banyak 2 siswa', 'Jumlahnya sama banyak yaitu 14 siswa', 'Gabungan Renang dan Basket lebih banyak 2 siswa (16 melawan 14)', 'Gabungan Renang dan Basket lebih banyak 4 siswa'], ans: 2 },
+      { id: 55, el: 'Data', tag: 'Soal Grup • Piktogram Panen', text: 'Piktogram di bawah mencatat hasil panen jeruk Pak Danu selama 4 minggu (1 gambar kotak = 10 kg). Pada minggu ke berapa terjadi lonjakan kenaikan panen paling tajam dibanding minggu sebelumnya?', visual: () => drawPictogramSVG('Panen Jeruk (1 gambar = 10 kg)', [{label:'Minggu I',n:4},{label:'Minggu II',n:7},{label:'Minggu III',n:5},{label:'Minggu IV',n:6}], '#fde68a', '#d97706'), options: ['Minggu IV, karena naik 20 kg dari Minggu III', 'Minggu III, karena turun 20 kg dari Minggu II', 'Minggu I, karena baru mulai memanen 40 kg', 'Minggu II, karena naik 30 kg dari 40 kg menjadi 70 kg'], ans: 3 },
+      { id: 56, el: 'Data', tag: 'Soal Grup • Total Piktogram', text: 'Masih melihat piktogram panen jeruk Pak Danu (1 gambar = 10 kg). Berapa kilogram total hasil panen jeruk selama satu bulan (4 minggu) tersebut?', visual: () => drawPictogramSVG('Panen Jeruk (1 gambar = 10 kg)', [{label:'Minggu I',n:4},{label:'Minggu II',n:7},{label:'Minggu III',n:5},{label:'Minggu IV',n:6}], '#fde68a', '#d97706'), options: ['220 kg, karena seluruhnya terdapat 22 gambar (22 × 10 kg)', '22 kg, karena dijumlahkan banyaknya gambar saja', '200 kg, karena setiap minggu rata-rata 50 kg', '240 kg, karena minggu kedua mencapai 70 kg'], ans: 0 },
+      { id: 57, el: 'Data', tag: 'Soal Grup • Hasil Jual Panen', text: 'Dari total 220 kg panen jeruk selama 4 minggu, sebanyak setengah bagian (1/2) dijual ke pasar dengan harga Rp12.000 per kg, sedangkan sisanya dibagikan ke tetangga. Berapa uang hasil penjualan jeruk tersebut?', visual: () => drawPictogramSVG('Panen Jeruk (1 gambar = 10 kg)', [{label:'Minggu I',n:4},{label:'Minggu II',n:7},{label:'Minggu III',n:5},{label:'Minggu IV',n:6}], '#fde68a', '#d97706'), options: ['Rp2.640.000, karena semua 220 kg dijual habis', 'Rp1.320.000, karena yang dijual 110 kg dikalikan Rp12.000', 'Rp1.200.000, karena hanya 100 kg yang laku terjual', 'Rp840.000, karena hanya hasil Minggu II yang dijual'], ans: 1 },
+      { id: 58, el: 'Data', tag: 'Rata-Rata Data', text: 'Lima siswa kelas 6 mengukur tinggi badannya (dalam cm) dan diperoleh data: 138, 142, 140, 145, dan 135. Jika mereka mencari tinggi rata-rata kelompoknya, berapakah hasilnya?', visual: null, options: ['142 cm, karena berada di urutan kedua', '145 cm, karena merupakan tinggi paling besar', '140 cm, karena jumlah total 700 cm dibagi 5 anak', '138 cm, karena merupakan tinggi siswa pertama'], ans: 2 },
+      { id: 59, el: 'Data', tag: 'Perubahan Suhu', text: 'Catatan suhu udara di Kota Purworejo pada suatu hari menunjukkan 22°C pada pagi hari, naik menjadi 33°C pada siang hari, dan turun menjadi 25°C pada malam hari. Pernyataan manakah yang benar?', visual: null, options: ['Suhu siang hari lebih rendah 8°C dibanding malam hari', 'Kenaikan suhu dari pagi ke siang hari adalah 10°C', 'Suhu malam hari lebih dingin 3°C dibanding pagi hari', 'Dari pagi ke siang naik 11°C, lalu ke malam turun 8°C'], ans: 3 },
+      { id: 60, el: 'Data', tag: 'Modus Data', text: 'Siswa kelas 6 memilih warna seragam olahraga untuk kegiatan perpisahan. Hasil pemungutan suara: Merah (6 siswa), Biru (9 siswa), Hijau (5 siswa), dan Kuning (4 siswa). Warna apakah yang menjadi modus dan dipilih sebagai warna seragam?', visual: null, options: ['Biru, karena paling banyak dipilih yaitu oleh 9 siswa', 'Merah, karena berada di urutan pertama pemungutan suara', 'Kuning, karena dipilih oleh 4 siswa paling sedikit', 'Hijau, karena jumlahnya berada di tengah-tengah'], ans: 0 }
+    ];
+
+    const FILTERS = [
+      { id: 'Semua', label: 'Semua Materi', count: 60, desc: 'Menampilkan 60 soal pilihan ganda TKA dengan penalaran literasi.' },
+      { id: 'Bilangan', label: 'Elemen Bilangan', count: 21, desc: 'Soal cerita pecahan, desimal, persen, diskon, operasi hitung, KPK, dan FPB.' },
+      { id: 'Geometri & Pengukuran', label: 'Geometri & Pengukuran', count: 21, desc: 'Satuan baku, keliling, luas gabungan, kubus/balok, spasial, kecepatan, dan sudut.' },
+      { id: 'Data', label: 'Elemen Data', count: 18, desc: 'Soal grup & tunggal berbasis diagram batang, tabel frekuensi, piktogram, dan rata-rata.' }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    let activeFilter = 'Semua';
+    const userChoice = {};
+    const checkedState = {};
+
+    function getVisibleQuestions() {
+      return activeFilter === 'Semua' ? QUESTIONS : QUESTIONS.filter(q => q.el === activeFilter);
+    }
+
+    function renderNav() {
+      const nav = document.getElementById('navPills');
+      nav.innerHTML = FILTERS.map(f => `
+        <button type="button" class="tab-btn ${f.id === activeFilter ? 'active' : ''}" data-id="${f.id}">
+          <span class="tab-num">${f.count} Soal</span>
+          <span class="tab-title">${f.label}</span>
+        </button>
+      `).join('');
+      nav.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.id;
+          renderNav();
+          renderPanel();
+        });
+      });
+    }
+
+    function updateScore() {
+      const visible = getVisibleQuestions();
+      let okCount = 0;
+      visible.forEach(q => {
+        if (checkedState[q.id] && checkedState[q.id].ok) okCount++;
+      });
+      document.getElementById('scorePill').textContent = `Skor: ${okCount} / ${visible.length}`;
+    }
+
+    function checkSingle(qId) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      const prev = checkedState[qId] || { ok: false, attemptsLeft: 2, done: false, msg: '' };
+      if (prev.done) return;
+
+      const picked = userChoice[qId];
+      if (picked === undefined) {
+        const fb = document.getElementById(`fb-${qId}`);
+        fb.className = 'q-feedback show err';
+        fb.textContent = 'Pilih salah satu jawaban (A, B, C, atau D) terlebih dahulu.';
+        return;
+      }
+
+      const ok = picked === q.ans;
+      const nextAttempts = ok ? prev.attemptsLeft : prev.attemptsLeft - 1;
+      const done = ok || nextAttempts <= 0;
+
+      let msg = '';
+      if (ok) {
+        msg = prev.attemptsLeft === 2 ? 'Benar! Analisismu tepat.' : 'Benar pada kesempatan ke-2!';
+      } else if (nextAttempts > 0) {
+        msg = `Kurang tepat. Baca lagi kalimat soal dengan teliti, sisa ${nextAttempts} kesempatan!`;
+      } else {
+        msg = `Kesempatan habis. Jawaban yang benar: ${LETTERS[q.ans]}. ${q.options[q.ans]}`;
+      }
+
+      checkedState[qId] = { ok, attemptsLeft: nextAttempts, done, msg };
+      renderPanel();
+    }
+
+    function renderPanel() {
+      const f = FILTERS.find(x => x.id === activeFilter);
+      const visible = getVisibleQuestions();
+      document.getElementById('panelTitle').textContent = `${f.label} (${visible.length} Soal)`;
+      document.getElementById('panelDesc').textContent = f.desc;
+      document.getElementById('btnCheckAll').textContent = `Koreksi Semua (${visible.length} Soal)`;
+
+      const list = document.getElementById('qList');
+      list.innerHTML = visible.map(q => {
+        const picked = userChoice[q.id];
+        const st = checkedState[q.id];
+        const attemptsLeft = st ? st.attemptsLeft : 2;
+        const isDone = st ? st.done : false;
+        const cardCls = st ? (st.ok ? 'is-correct' : (isDone ? 'is-wrong' : '')) : '';
+        const visHtml = q.visual ? `<div class="q-visual">${q.visual()}</div>` : '';
+        const disabledAttr = isDone ? 'disabled' : '';
+
+        const optionsHtml = `<div class="mc-list" data-qid="${q.id}">` +
+          q.options.map((opt, idx) => `
+            <button type="button" class="mc-btn ${picked === idx ? 'selected' : ''}" data-idx="${idx}" ${disabledAttr}>
+              <span class="mc-letter">${LETTERS[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `).join('') +
+          `</div>`;
+
+        let fbHtml = `<div class="q-feedback" id="fb-${q.id}"></div>`;
+        if (st && st.msg) {
+          fbHtml = `<div class="q-feedback show ${st.ok ? 'ok' : 'err'}" id="fb-${q.id}">${st.msg}</div>`;
+        }
+
+        const attemptText = isDone ? (st.ok ? 'Selesai ✓' : 'Kesempatan habis') : `Sisa kesempatan: ${attemptsLeft}/2`;
+
+        return `
+          <div class="q-card ${cardCls}" id="card-${q.id}">
+            <div class="q-top">
+              <span class="q-num">${q.id}</span>
+              <div class="q-content">
+                <span class="q-tag">${q.el} • ${q.tag}</span><span class="attempt-badge">${attemptText}</span>
+                <div class="q-text">${q.text}</div>
+                ${visHtml}
+                ${optionsHtml}
+                <div class="q-action-row">
+                  <button type="button" class="btn-check" data-qid="${q.id}" ${disabledAttr}>Cek Jawaban</button>
+                </div>
+                ${fbHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.mc-list').forEach(grp => {
+        const qid = Number(grp.dataset.qid);
+        grp.querySelectorAll('.mc-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (btn.disabled) return;
+            userChoice[qid] = Number(btn.dataset.idx);
+            grp.querySelectorAll('.mc-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+          });
+        });
+      });
+
+      list.querySelectorAll('.btn-check').forEach(btn => {
+        btn.addEventListener('click', () => checkSingle(Number(btn.dataset.qid)));
+      });
+
+      updateScore();
+    }
+
+    document.getElementById('btnCheckAll').addEventListener('click', () => {
+      getVisibleQuestions().forEach(q => checkSingle(q.id));
+    });
+
+    document.getElementById('btnReset').addEventListener('click', () => {
+      getVisibleQuestions().forEach(q => {
+        delete userChoice[q.id];
+        delete checkedState[q.id];
+      });
+      renderPanel();
+    });
+
+    document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+
+    // ===== MATERI BELAJAR (SESUAI 60 SOAL TKA) =====
+    const MATERI_DATA = [
+      {
+        id: 'Bilangan',
+        label: 'Elemen Bilangan',
+        sub: '21 Soal (No. 1–21)',
+        title: 'Materi Elemen Bilangan',
+        tipTitle: 'Tips Literasi Soal Bilangan',
+        tipText: 'Perhatikan kata kunci pada kalimat soal cerita: apakah ditanyakan <b>bagian yang terpakai</b> atau <b>sisanya</b>, serta apakah kejadian berulang bersamaan (<b>KPK</b>) atau membagi barang sama rata (<b>FPB</b>).',
+        cards: [
+          {
+            title: '1. Pecahan Senilai & Membandingkan Pecahan',
+            body: `
+              <p>Pecahan senilai memiliki nilai sama meski angkanya berbeda (pembilang dan penyebut dikali/dibagi bilangan yang sama).</p>
+              <span class="formula-pill">4/8 = 1/2 &nbsp;|&nbsp; 6/10 = 3/5 = 60%</span>
+              <ul>
+                <li>Untuk membandingkan pecahan (misal <b>2/3</b> dan <b>3/5</b>), samakan penyebutnya menjadi 15: <b>10/15</b> lebih besar dari <b>9/15</b>.</li>
+                <li>Jangan hanya melihat penyebut atau pembilangnya saja!</li>
+              </ul>`
+          },
+          {
+            title: '2. Relasi Pecahan, Desimal & Persen (Diskon)',
+            body: `
+              <p>Persen berarti "per seratus" (%). Ubah pecahan atau desimal agar mudah dibandingkan atau dihitung diskonnya.</p>
+              <span class="formula-pill">1/4 = 0,25 = 25% &nbsp;|&nbsp; 3/4 = 0,75 = 75%</span>
+              <ul>
+                <li><b>Diskon:</b> Harga bayar = Harga awal − (Persen diskon × Harga awal).</li>
+                <li>Contoh: Harga Rp40.000 diskon 25% → potongan Rp10.000 → bayar <b>Rp30.000</b>.</li>
+              </ul>`
+          },
+          {
+            title: '3. Operasi Hitung Cacah, Pecahan & Desimal',
+            body: `
+              <ul>
+                <li><b>Cacah bertahap:</b> Hitung total awal dulu, kurangi yang disisihkan/busuk, baru bagi rata ke penerima atau kardus.</li>
+                <li><b>Desimal:</b> Sejajarkan tanda koma saat menjumlahkan atau mengurangkan (misal 2,50 − 0,75 = 1,75).</li>
+                <li><b>Kali &amp; bagi pecahan:</b> 6 × 3/4 = 18/4 = 4,5. Jika 3/4 m dibagi 3 bagian = 1/4 m (25 cm).</li>
+                <li><b>Skor kuis:</b> Total skor = (Benar × poin benar) − (Salah × poin salah).</li>
+              </ul>`
+          },
+          {
+            title: '4. KPK dan FPB dalam Soal Cerita',
+            body: `
+              <ul>
+                <li><b>FPB (dibagi sama banyak / paling banyak kantong):</b> Cari FPB-nya untuk menentukan jumlah kantong/anak, lalu bagi tiap barang dengan FPB tersebut untuk tahu isi per kantong.</li>
+                <li><b>KPK (menyala/bertemu bersamaan lagi):</b> Cari KPK dari interval waktunya. Cermati kalimat: jika ditanya <i>"kedua kalinya setelah pukul 19.00.00"</i>, berarti <b>2 × KPK</b>!</li>
+              </ul>`
+          }
+        ]
+      },
+      {
+        id: 'Geometri & Pengukuran',
+        label: 'Geometri & Pengukuran',
+        sub: '21 Soal (No. 22–42)',
+        title: 'Materi Elemen Geometri & Pengukuran',
+        tipTitle: 'Tips Literasi Soal Geometri & Pengukuran',
+        tipText: 'Selalu samakan <b>satuan ukuran</b> terlebih dahulu (misalnya meter ke cm, atau liter ke ml) sebelum menghitung, dan cek apakah ada bagian yang dikurangi seperti <b>celah pintu</b> atau <b>lapisan yang diambil</b>.',
+        cards: [
+          {
+            title: '1. Konversi Satuan Baku (Panjang, Berat, Volume, Waktu)',
+            body: `
+              <ul>
+                <li><b>Panjang:</b> 1 m = 10 dm = 100 cm. (Contoh: 1,5 m = 150 cm; 18 dm = 180 cm).</li>
+                <li><b>Berat:</b> 1 ton = 1.000 kg; 1 kuintal = 100 kg.</li>
+                <li><b>Volume:</b> 1 liter = 1.000 ml = 1.000 cm³.</li>
+                <li><b>Waktu:</b> 1 jam = 60 menit. Hitung durasi dari jam mulai ke jam selesai dengan teliti.</li>
+              </ul>`
+          },
+          {
+            title: '2. Keliling & Luas Bangun Datar (dan Gabungan)',
+            body: `
+              <span class="formula-pill">K. Persegi Panjang = 2 × (p + l) &nbsp;|&nbsp; L. Segitiga = 1/2 × a × t</span>
+              <ul>
+                <li><b>Keliling segi banyak (huruf L):</b> Jumlahkan seluruh panjang sisi luarnya satu per satu agar tidak ada yang terlewat.</li>
+                <li><b>Luas persegi dari keliling:</b> Cari sisi dulu (Keliling ÷ 4), lalu hitung Luas = sisi × sisi.</li>
+                <li><b>Bangun gabungan:</b> Pecah menjadi 2 persegi/persegi panjang sederhana lalu jumlahkan luasnya.</li>
+              </ul>`
+          },
+          {
+            title: '3. Kubus, Balok, & Visualisasi Spasial',
+            body: `
+              <span class="formula-pill">Volume Balok = p × l × t &nbsp;|&nbsp; Volume Kubus = s × s × s</span>
+              <ul>
+                <li>Jika lapisan paling atas balok diambil, kurangi jumlah kubus awal dengan luas alasnya (p × l).</li>
+                <li><b>Tampak Atas:</b> Menumpuk kubus ke atas <i>tidak mengubah</i> jumlah kotak yang terlihat dari atas.</li>
+                <li><b>Tampak Depan:</b> Terlihat tinggi maksimal tiap kolom dari kiri ke kanan.</li>
+              </ul>`
+          },
+          {
+            title: '4. Kecepatan, Sudut, & Penaksiran',
+            body: `
+              <span class="formula-pill">Jarak = Kecepatan × Waktu &nbsp;|&nbsp; Kecepatan = Jarak ÷ Waktu</span>
+              <ul>
+                <li><b>Sudut jam dinding:</b> Setiap 1 angka jam bernilai 30°. Pada pukul 03.00 terbentuk sudut 3 × 30° = <b>90° (siku-siku)</b>.</li>
+                <li><b>Sudut segitiga:</b> Jumlah ketiga sudut segitiga selalu <b>180°</b> (segitiga sama sisi = masing-masing 60°).</li>
+                <li><b>Penaksiran:</b> Kalikan perkiraan berat/ukuran 1 benda dengan jumlah seluruh benda, lalu ubah ke satuan yang diminta.</li>
+              </ul>`
+          }
+        ]
+      },
+      {
+        id: 'Data',
+        label: 'Elemen Data',
+        sub: '18 Soal (No. 43–60)',
+        title: 'Materi Elemen Data',
+        tipTitle: 'Tips Literasi Soal Data (Soal Grup)',
+        tipText: 'Pada piktogram, selalu periksa <b>keterangan nilai 1 gambar</b> (misal 1 gambar = 5 buku atau 10 kg). Pada tabel atau diagram batang, perhatikan kata syarat seperti <b>"lebih dari 8"</b> (artinya 8 tidak ikut) atau <b>"minimal 8"</b> (artinya 8 ikut).',
+        cards: [
+          {
+            title: '1. Membaca Diagram Batang & Tabel Frekuensi',
+            body: `
+              <ul>
+                <li>Perhatikan tinggi batang atau angka pada tabel untuk mencari nilai tertinggi, terendah, dan selisihnya.</li>
+                <li><b>Persentase data:</b> (Banyak bagian ÷ Total seluruh data) × 100%.</li>
+                <li>Contoh: 9 dari 20 siswa = (9 ÷ 20) × 100% = <b>45%</b>.</li>
+              </ul>`
+          },
+          {
+            title: '2. Membaca Piktogram (Diagram Gambar)',
+            body: `
+              <span class="formula-pill">Nilai Sebenarnya = Banyak Gambar × Nilai 1 Gambar</span>
+              <ul>
+                <li>Jangan terkecoh hanya menghitung jumlah gambarnya saja!</li>
+                <li>Jika ditanya selisih uang penjualan, cari selisih banyak barangnya dulu baru dikalikan harga satuan.</li>
+              </ul>`
+          },
+          {
+            title: '3. Rata-Rata (Mean) & Modus',
+            body: `
+              <span class="formula-pill">Rata-Rata = Jumlah Seluruh Nilai ÷ Banyak Data</span>
+              <ul>
+                <li><b>Modus:</b> Nilai atau kategori yang paling sering muncul (frekuensi terbanyak), bukan nilai yang berada di urutan pertama.</li>
+                <li><b>Perubahan suhu:</b> Kenaikan atau penurunan dihitung dari selisih suhu akhir dan suhu awal pada tiap rentang waktu.</li>
+              </ul>`
+          }
+        ]
+      }
+    ];
+
+    let activeMode = 'materi'; // 'materi' | 'soal'
+    let activeMateriId = 'Bilangan';
+
+    function switchMode(mode, filterForSoal = null) {
+      activeMode = mode;
+      document.getElementById('btnModeMateri').classList.toggle('active', mode === 'materi');
+      document.getElementById('btnModeSoal').classList.toggle('active', mode === 'soal');
+      document.getElementById('materiView').classList.toggle('hidden', mode !== 'materi');
+      document.getElementById('soalView').classList.toggle('hidden', mode !== 'soal');
+
+      if (mode === 'soal' && filterForSoal) {
+        activeFilter = filterForSoal;
+        renderNav();
+        renderPanel();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderMateriNav() {
+      const nav = document.getElementById('materiNavPills');
+      nav.innerHTML = MATERI_DATA.map(m => `
+        <button type="button" class="tab-btn ${m.id === activeMateriId ? 'active' : ''}" data-id="${m.id}">
+          <span class="tab-num">${m.sub}</span>
+          <span class="tab-title">${m.label}</span>
+        </button>
+      `).join('');
+      nav.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeMateriId = btn.dataset.id;
+          renderMateriNav();
+          renderMateriBody();
+        });
+      });
+    }
+
+    function renderMateriBody() {
+      const m = MATERI_DATA.find(x => x.id === activeMateriId);
+      document.getElementById('materiTitle').textContent = m.title;
+      const cardsHtml = m.cards.map(c => `
+        <div class="materi-card">
+          <h3>${c.title}</h3>
+          ${c.body}
+        </div>
+      `).join('');
+      document.getElementById('materiBody').innerHTML = `
+        <div class="tip-banner">
+          <strong>${m.tipTitle}</strong>
+          ${m.tipText}
+        </div>
+        <div class="materi-grid">${cardsHtml}</div>
+      `;
+    }
+
+    document.getElementById('btnModeMateri').addEventListener('click', () => switchMode('materi'));
+    document.getElementById('btnModeSoal').addEventListener('click', () => switchMode('soal'));
+    document.getElementById('btnJumpToSoal').addEventListener('click', () => switchMode('soal', activeMateriId));
+
+    renderMateriNav();
+    renderMateriBody();
+
+    renderNav();
+    renderPanel();
+  </script>
+</body>
+</html>

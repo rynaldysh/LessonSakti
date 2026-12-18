@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Soal Interaktif Matematika Kelas 6 SD — 100 Soal + Koreksi Otomatis</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0d9488;
+      --accent-soft: #f0fdfa;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+      --err: #b91c1c;
+      --err-bg: #fef2f2;
+      --err-border: #fca5a5;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 18px 14px 48px;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    .hero {
+      background: linear-gradient(135deg, #1e40af 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 { font-size: clamp(19px, 3vw, 25px); font-weight: 700; line-height: 1.25; margin-bottom: 4px; }
+    .hero p { font-size: 13.5px; color: rgba(255, 255, 255, 0.92); }
+
+    .btn-ghost {
+      background: #ffffff;
+      color: #1e3a8a;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover { border-color: var(--primary-border); background: var(--primary-soft); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+    }
+
+    .tab-num { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .tab-title { font-size: 13.5px; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .tab-btn.active .tab-num { color: rgba(255, 255, 255, 0.85); }
+    .tab-btn.active .tab-title { color: #ffffff; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-header h2 { font-size: clamp(17px, 2.5vw, 21px); font-weight: 700; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .score-pill {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: var(--surface-soft); }
+
+    .q-list { display: grid; gap: 14px; }
+
+    .q-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .q-card.is-correct { background: var(--ok-bg); border-color: var(--ok-border); }
+    .q-card.is-wrong { background: var(--err-bg); border-color: var(--err-border); }
+
+    .q-top { display: flex; gap: 12px; align-items: flex-start; }
+
+    .q-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-content { flex: 1; min-width: 0; }
+
+    .attempt-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      background: #e2e8f0;
+      border-radius: 999px;
+      padding: 1px 8px;
+      margin-left: 6px;
+    }
+    .choice-btn:disabled, .ans-input:disabled, .btn-check:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .q-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      border-radius: 999px;
+      padding: 1px 8px;
+      margin-bottom: 5px;
+    }
+
+    .q-text { font-size: 14.5px; color: var(--text); margin-bottom: 10px; }
+
+    .q-visual {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 12px;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .q-visual svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+    .q-answer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ans-input {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+      min-width: 170px;
+      flex: 1;
+      max-width: 280px;
+    }
+    .ans-input:focus { outline: none; border-color: var(--primary); }
+
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .choice-btn {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .choice-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .choice-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-check {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-check:hover { background: #334155; }
+
+    .q-feedback {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+    .q-feedback.show { display: block; }
+    .q-feedback.ok { color: var(--ok); }
+    .q-feedback.err { color: var(--err); }
+
+    .mini-table {
+      border-collapse: collapse;
+      margin: 6px auto 0;
+      font-size: 13px;
+      background: #ffffff;
+    }
+    .mini-table th, .mini-table td {
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      text-align: center;
+    }
+    .mini-table th { background: var(--primary-soft); color: var(--primary); }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .nav-pills, .toolbar, .btn-ghost, .btn-check, .q-feedback { display: none !important; }
+      .panel { box-shadow: none; border: none; padding: 0; }
+      .q-card { break-inside: avoid; }
+    }
+
+    @media (max-width: 600px) {
+      .panel { padding: 16px 12px; }
+      .nav-pills { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="hero-badge">Matematika Kelas 6 SD • Kurikulum Merdeka</span>
+        <h1>Bank Soal Visual &amp; Koreksi Otomatis (100 Soal)</h1>
+        <p>Pilih materi, amati gambar pada soal, isi jawabanmu (maksimal 2 kesempatan per soal), lalu cek atau koreksi otomatis!</p>
+      </div>
+      <button type="button" class="btn-ghost" id="btnPrint">Cetak Halaman</button>
+    </header>
+
+    <nav class="nav-pills" id="navPills" aria-label="Pilih Materi"></nav>
+
+    <main class="panel">
+      <div class="panel-header">
+        <h2 id="panelTitle">Memuat...</h2>
+        <span class="score-pill" id="scorePill">Skor: 0 / 20</span>
+      </div>
+
+      <div class="toolbar">
+        <span style="font-size:13px; color:var(--muted);" id="panelDesc"></span>
+        <div class="toolbar-actions">
+          <button type="button" class="btn-primary" id="btnCheckAll">Koreksi Semua (20 Soal)</button>
+          <button type="button" class="btn-outline" id="btnReset">Reset Jawaban</button>
+        </div>
+      </div>
+
+      <div class="q-list" id="qList"></div>
+    </main>
+  </div>
+
+  <script>
+    // ===== HELPER SVG BUILDERS =====
+    function svgWrap(w, h, inner) {
+      return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+    }
+
+    function drawObjectGroupSVG(labelA, countA, colorA, shapeA, labelB, countB, colorB, shapeB) {
+      const renderItems = (count, x0, color, shape) => {
+        let out = '';
+        const cols = Math.min(count, 6);
+        for (let i = 0; i < count; i++) {
+          const r = Math.floor(i / 6);
+          const c = i % 6;
+          const cx = x0 + 24 + c * 28;
+          const cy = 54 + r * 28;
+          if (shape === 'circle') {
+            out += `<circle cx="${cx}" cy="${cy}" r="10" fill="${color}"/>`;
+          } else if (shape === 'square') {
+            out += `<rect x="${cx - 10}" y="${cy - 10}" width="20" height="20" rx="4" fill="${color}"/>`;
+          } else {
+            out += `<polygon points="${cx},${cy - 11} ${cx + 11},${cy + 9} ${cx - 11},${cy + 9}" fill="${color}"/>`;
+          }
+        }
+        return out;
+      };
+      const rows = Math.max(Math.ceil(countA / 6), Math.ceil(countB / 6));
+      const h = 76 + rows * 28;
+      return svgWrap(540, h, `
+        <rect x="8" y="8" width="248" height="${h - 16}" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+        <text x="132" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">${labelA} (${countA})</text>
+        ${renderItems(countA, 22, colorA, shapeA)}
+        <text x="270" y="${h / 2 + 5}" text-anchor="middle" font-size="16" font-weight="700" fill="#475569">:</text>
+        <rect x="284" y="8" width="248" height="${h - 16}" rx="12" fill="#fff1f2" stroke="#fecdd3"/>
+        <text x="408" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9f1239">${labelB} (${countB})</text>
+        ${renderItems(countB, 298, colorB, shapeB)}
+      `);
+    }
+
+    function drawBarRatioSVG(nameA, partA, nameB, partB, infoText) {
+      const boxW = 24;
+      const wA = partA * boxW;
+      const wB = partB * boxW;
+      let cellsA = '', cellsB = '';
+      for (let i = 0; i < partA; i++) cellsA += `<rect x="${110 + i * boxW}" y="18" width="${boxW}" height="24" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.4"/>`;
+      for (let i = 0; i < partB; i++) cellsB += `<rect x="${110 + i * boxW}" y="52" width="${boxW}" height="24" fill="#fca5a5" stroke="#be123c" stroke-width="1.4"/>`;
+      return svgWrap(440, 108, `
+        <text x="100" y="34" text-anchor="end" font-size="12.5" font-weight="700" fill="#1e3a8a">${nameA} (${partA})</text>
+        ${cellsA}
+        <text x="100" y="68" text-anchor="end" font-size="12.5" font-weight="700" fill="#9f1239">${nameB} (${partB})</text>
+        ${cellsB}
+        <text x="220" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">${infoText}</text>
+      `);
+    }
+
+    function drawCompareCardsSVG(titleA, subA, titleB, subB) {
+      return svgWrap(480, 96, `
+        <rect x="12" y="10" width="212" height="76" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+        <text x="118" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">${titleA}</text>
+        <text x="118" y="62" text-anchor="middle" font-size="13" fill="#334155">${subA}</text>
+        <text x="240" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">vs</text>
+        <rect x="256" y="10" width="212" height="76" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+        <text x="362" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">${titleB}</text>
+        <text x="362" y="62" text-anchor="middle" font-size="13" fill="#334155">${subB}</text>
+      `);
+    }
+
+    // 3D Isometric Cube Stack SVG: grid[row][col] = height (back=0..R-1, left=0..C-1)
+    function drawCubeStackSVG(grid, ghostGrid = null, caption = '') {
+      const R = grid.length;
+      const C = grid[0].length;
+      const s = 22;
+      const dx = s * 0.866;
+      const dy = s * 0.5;
+      let maxH = 1;
+      for (let r = 0; r < R; r++) {
+        for (let c = 0; c < C; c++) {
+          maxH = Math.max(maxH, grid[r][c], ghostGrid ? ghostGrid[r][c] : 0);
+        }
+      }
+      const W = Math.max(260, (R + C) * dx + 70);
+      const H = (R + C) * dy + maxH * s + (caption ? 58 : 34);
+      const ox = R * dx + (W - (R + C) * dx) / 2;
+      const oy = maxH * s + 16;
+
+      let cubes = '';
+      const drawCube = (r, c, z, ghost) => {
+        const px = ox + (c - r) * dx;
+        const py = oy + (c + r) * dy - z * s;
+        const top = `${px},${py - s} ${px + dx},${py - s + dy} ${px},${py - s + 2 * dy} ${px - dx},${py - s + dy}`;
+        const left = `${px - dx},${py - s + dy} ${px},${py - s + 2 * dy} ${px},${py + 2 * dy} ${px - dx},${py + dy}`;
+        const right = `${px},${py - s + 2 * dy} ${px + dx},${py - s + dy} ${px + dx},${py + dy} ${px},${py + 2 * dy}`;
+        if (ghost) {
+          return `<polygon points="${top}" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+                  <polygon points="${left}" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+                  <polygon points="${right}" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>`;
+        }
+        return `<polygon points="${left}" fill="#cbd5e1" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+                <polygon points="${right}" fill="#94a3b8" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+                <polygon points="${top}" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.2" stroke-linejoin="round"/>`;
+      };
+
+      for (let r = 0; r < R; r++) {
+        for (let c = 0; c < C; c++) {
+          const h = grid[r][c];
+          const gh = ghostGrid ? ghostGrid[r][c] : h;
+          for (let z = 0; z < Math.max(h, gh); z++) {
+            if (z < h) cubes += drawCube(r, c, z, false);
+            else cubes += drawCube(r, c, z, true);
+          }
+        }
+      }
+      const capEl = caption ? `<text x="${W / 2}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">${caption}</text>` : '';
+      return svgWrap(W, H, cubes + capEl);
+    }
+
+    // 2D Grid View SVG (for Visualisasi Spasial)
+    function draw2DViewSVG(matrix, color = '#3b82f6', stroke = '#1d4ed8', label = '') {
+      const R = matrix.length, C = matrix[0].length;
+      const cell = 28;
+      const W = Math.max(200, C * cell + 48);
+      const H = R * cell + (label ? 46 : 24);
+      const x0 = (W - C * cell) / 2;
+      const y0 = label ? 26 : 12;
+      let rects = label ? `<text x="${W / 2}" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">${label}</text>` : '';
+      for (let r = 0; r < R; r++) {
+        for (let c = 0; c < C; c++) {
+          if (matrix[r][c]) {
+            rects += `<rect x="${x0 + c * cell}" y="${y0 + r * cell}" width="${cell}" height="${cell}" rx="2" fill="${color}" stroke="${stroke}" stroke-width="1.4"/>`;
+          }
+        }
+      }
+      return svgWrap(W, H, rects);
+    }
+
+    function draw3PatternsSVG(p1, p2, p3) {
+      const renderMat = (mat, ox, title, col, str) => {
+        const R = mat.length, C = mat[0].length, cell = 22;
+        let out = `<text x="${ox + 55}" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">${title}</text>`;
+        const sx = ox + (110 - C * cell) / 2;
+        const sy = 32 + (70 - R * cell) / 2;
+        for (let r = 0; r < R; r++) {
+          for (let c = 0; c < C; c++) {
+            if (mat[r][c]) out += `<rect x="${sx + c * cell}" y="${sy + r * cell}" width="${cell}" height="${cell}" rx="2" fill="${col}" stroke="${str}" stroke-width="1.2"/>`;
+          }
+        }
+        return out;
+      };
+      return svgWrap(440, 118, `
+        <rect x="8" y="6" width="128" height="106" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+        ${renderMat(p1, 17, 'Pola A', '#3b82f6', '#1d4ed8')}
+        <rect x="156" y="6" width="128" height="106" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+        ${renderMat(p2, 165, 'Pola B', '#14b8a6', '#0f766e')}
+        <rect x="304" y="6" width="128" height="106" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+        ${renderMat(p3, 313, 'Pola C', '#f59e0b', '#b45309')}
+      `);
+    }
+
+    // Coordinate Grid SVG
+    function drawCoordSVG({ maxX = 6, maxY = 5, points = [], poly = null, line = null }) {
+      const stepX = 44, stepY = 30;
+      const ox = 46, oy = 24 + maxY * stepY;
+      const W = ox + maxX * stepX + 56;
+      const H = oy + 36;
+      let out = '<g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3">';
+      for (let x = 1; x <= maxX; x++) out += `<line x1="${ox + x * stepX}" y1="24" x2="${ox + x * stepX}" y2="${oy}"/>`;
+      for (let y = 1; y <= maxY; y++) out += `<line x1="${ox}" y1="${oy - y * stepY}" x2="${ox + maxX * stepX}" y2="${oy - y * stepY}"/>`;
+      out += '</g>';
+      out += `<polyline points="${ox},14 ${ox},${oy} ${ox + maxX * stepX + 14},${oy}" fill="none" stroke="#334155" stroke-width="1.8"/>`;
+      for (let y = 0; y <= maxY; y++) out += `<text x="${ox - 8}" y="${oy - y * stepY + 4}" text-anchor="end" font-size="11" fill="#64748b">${y}</text>`;
+      for (let x = 1; x <= maxX; x++) out += `<text x="${ox + x * stepX}" y="${oy + 16}" text-anchor="middle" font-size="11" fill="#64748b">${x}</text>`;
+      out += `<text x="${ox + maxX * stepX + 20}" y="${oy + 4}" font-size="11.5" font-weight="700" fill="#0f172a">x</text>`;
+      out += `<text x="${ox}" y="10" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">y</text>`;
+
+      if (poly) {
+        const pts = poly.map(([px, py]) => `${ox + px * stepX},${oy - py * stepY}`).join(' ');
+        out += `<polygon points="${pts}" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.8"/>`;
+      }
+      if (line) {
+        const [[x1, y1], [x2, y2]] = line;
+        out += `<line x1="${ox + x1 * stepX}" y1="${oy - y1 * stepY}" x2="${ox + x2 * stepX}" y2="${oy - y2 * stepY}" stroke="#0d9488" stroke-width="2" stroke-dasharray="4 3"/>`;
+      }
+      for (const pt of points) {
+        const cx = ox + pt.x * stepX;
+        const cy = oy - pt.y * stepY;
+        const col = pt.color || '#2563eb';
+        out += `<circle cx="${cx}" cy="${cy}" r="5.5" fill="${col}"/>`;
+        if (pt.label) {
+          out += `<text x="${cx + 8}" y="${cy - 6}" font-size="11.5" font-weight="700" fill="${col}">${pt.label}</text>`;
+        }
+      }
+      return svgWrap(W, H, out);
+    }
+
+    // ===== QUESTION DATA (5 MATERI × 20 SOAL = 100 SOAL) =====
+    const TOPICS = [
+      {
+        id: 1,
+        title: 'Rasio (Perbandingan, Satuan & Kesamaan)',
+        desc: 'Variasi: membandingkan kelompok benda, diketahui salah satu/total/selisih, rasio satuan, kesamaan rasio, tabel rasio, dan skala.',
+        questions: [
+          { tag: 'Menulis Rasio', text: 'Amati gambar keranjang buah di bawah. Tuliskan rasio banyak apel merah terhadap banyak jeruk!', visual: () => drawObjectGroupSVG('Apel Merah', 7, '#e11d48', 'circle', 'Jeruk', 5, '#f59e0b', 'circle'), placeholder: 'contoh: 3:2', ans: ['7:5'] },
+          { tag: 'Menulis Rasio', text: 'Amati gambar alat tulis di bawah. Berapakah rasio banyak spidol terhadap banyak pensil warna?', visual: () => drawObjectGroupSVG('Pensil Warna', 4, '#2563eb', 'triangle', 'Spidol', 9, '#0d9488', 'square'), placeholder: 'contoh: 5:2', ans: ['9:4'] },
+          { tag: 'Menulis Rasio', text: 'Di halaman sekolah terparkir 11 sepeda dan 6 motor. Nyatakan perbandingan banyak sepeda terhadap seluruh kendaraan!', visual: () => drawObjectGroupSVG('Sepeda', 11, '#2563eb', 'circle', 'Motor', 6, '#64748b', 'square'), placeholder: 'contoh: 4:9', ans: ['11:17'] },
+          { tag: 'Menulis Rasio', text: 'Ibu membeli 8 kue donat dan 12 kue bolu. Tuliskan rasio paling sederhana banyak kue bolu terhadap seluruh kue!', visual: () => drawObjectGroupSVG('Kue Donat', 8, '#d97706', 'circle', 'Kue Bolu', 12, '#e11d48', 'square'), placeholder: 'contoh: 2:7', ans: ['3:5', '12:20'] },
+          { tag: 'Menyederhanakan Rasio', text: 'Di kelas 6A ada 14 siswa laki-laki dan 21 siswa perempuan. Tuliskan rasio paling sederhana siswa laki-laki terhadap perempuan!', visual: () => drawBarRatioSVG('Laki-laki', 2, 'Perempuan', 3, '14 siswa laki-laki : 21 siswa perempuan'), placeholder: 'contoh: 3:4', ans: ['2:3'] },
+          { tag: 'Menyederhanakan Rasio', text: 'Paman memelihara 24 ekor ayam dan 16 ekor bebek. Berapakah bentuk paling sederhana rasio banyak ayam terhadap bebek?', visual: null, placeholder: 'contoh: 4:5', ans: ['3:2'] },
+          { tag: 'Menyederhanakan Rasio', text: 'Sebuah kebun ditanami 30 pohon mangga dan 45 pohon jambu. Tentukan perbandingan paling sederhana pohon mangga dan jambu!', visual: null, placeholder: 'contoh: 3:4', ans: ['2:3'] },
+          { tag: 'Menyederhanakan Rasio', text: 'Rani memiliki 18 pita biru dan 27 pita merah. Berapakah rasio paling sederhana banyak pita merah terhadap pita biru?', visual: null, placeholder: 'contoh: 4:5', ans: ['3:2'] },
+          { tag: 'Diketahui Salah Satu', text: 'Perbandingan kelereng Arman dan Beni adalah 3 : 5. Jika kelereng Arman ada 18 butir, berapa butir kelereng Beni?', visual: () => drawBarRatioSVG('Arman', 3, 'Beni', 5, '3 bagian = 18 butir'), placeholder: 'tulis angka (contoh: 12)', ans: ['30'] },
+          { tag: 'Diketahui Salah Satu', text: 'Rasio banyak buku cerita terhadap buku pelajaran adalah 4 : 7. Jika ada 28 buku pelajaran, berapa banyak buku cerita?', visual: () => drawBarRatioSVG('Cerita', 4, 'Pelajaran', 7, '7 bagian = 28 buku'), placeholder: 'tulis angka (contoh: 12)', ans: ['16'] },
+          { tag: 'Diketahui Salah Satu', text: 'Perbandingan umur Sinta dan kakaknya adalah 2 : 3. Jika umur Sinta 12 tahun, berapa tahun umur kakaknya?', visual: null, placeholder: 'tulis angka (contoh: 12)', ans: ['18'] },
+          { tag: 'Diketahui Salah Satu', text: 'Dalam resep minuman, rasio sirup terhadap air adalah 1 : 6. Jika dipakai 150 ml sirup, berapa ml air yang diperlukan?', visual: null, placeholder: 'tulis angka (contoh: 12)', ans: ['900'] },
+          { tag: 'Diketahui Jumlah Total', text: 'Perbandingan siswa gemar berenang dan bersepeda adalah 3 : 4. Jika jumlah seluruh siswa 35 anak, berapa anak yang gemar berenang?', visual: () => drawBarRatioSVG('Berenang', 3, 'Bersepeda', 4, 'Total 7 bagian = 35 anak'), placeholder: 'tulis angka (contoh: 12)', ans: ['15'] },
+          { tag: 'Diketahui Jumlah Total', text: 'Jumlah ikan mas dan ikan lele di kolam adalah 60 ekor. Jika rasio ikan mas terhadap lele adalah 5 : 7, berapa ekor ikan lele?', visual: null, placeholder: 'tulis angka (contoh: 12)', ans: ['35'] },
+          { tag: 'Diketahui Jumlah Total', text: 'Uang tabungan Dika dan Edo berjumlah Rp90.000 dengan perbandingan 4 : 5. Berapa rupiah uang tabungan Dika?', visual: () => drawBarRatioSVG('Dika', 4, 'Edo', 5, 'Total 9 bagian = Rp90.000'), placeholder: 'contoh: 25000', ans: ['40000'] },
+          { tag: 'Diketahui Jumlah Total', text: 'Dalam karung ada 48 mangga matang dan mangga muda dengan rasio 5 : 3. Berapa banyak mangga matang?', visual: null, placeholder: 'tulis angka (contoh: 12)', ans: ['30'] },
+          { tag: 'Diketahui Selisih', text: 'Perbandingan boneka Lala dan Mita adalah 2 : 5. Jika selisih boneka mereka 12 buah, berapa banyak boneka Lala?', visual: () => drawBarRatioSVG('Lala', 2, 'Mita', 5, 'Selisih 3 bagian = 12 buah'), placeholder: 'tulis angka (contoh: 12)', ans: ['8'] },
+          { tag: 'Diketahui Selisih', text: 'Rasio siswa kelas 6 dan kelas 5 adalah 7 : 4. Jika selisih siswa kedua kelas 15 anak, berapa jumlah seluruh siswa kelas 5 dan 6?', visual: null, placeholder: 'tulis angka (contoh: 12)', ans: ['55'] },
+          { tag: 'Diketahui Selisih', text: 'Perbandingan panjang pita kuning dan hijau adalah 5 : 2. Jika pita kuning lebih panjang 21 cm dari pita hijau, berapa cm panjang pita hijau?', visual: null, placeholder: 'tulis angka (contoh: 12)', ans: ['14'] },
+          { tag: 'Diketahui Selisih', text: 'Selisih berat badan Ayah dan Adik adalah 42 kg. Jika perbandingan berat badan Ayah dan Adik adalah 5 : 2, berapa kg berat badan Ayah?', visual: () => drawBarRatioSVG('Ayah', 5, 'Adik', 2, 'Selisih 3 bagian = 42 kg'), placeholder: 'tulis angka (contoh: 12)', ans: ['70'] }
+,
+          { tag: 'Rasio Satuan', text: 'Ibu membeli 5 kg beras seharga Rp70.000. Berapa rupiah harga beras per 1 kg?', visual: () => drawBarRatioSVG('Beras (kg)', 5, 'Total', 5, '5 kg = Rp70.000 → 1 kg = ?'), placeholder: 'contoh: 12000', ans: ['14000'] },
+          { tag: 'Rasio Satuan', text: 'Sebuah mobil menempuh 180 km dengan menghabiskan 12 liter bensin. Berapa km jarak per 1 liter bensin?', visual: null, placeholder: 'tulis angka (contoh: 12)', ans: ['15'] },
+          { tag: 'Rasio Satuan', text: 'Mesin fotokopi mencetak 240 lembar kertas dalam 6 menit. Berapa lembar kertas per 1 menit?', visual: null, placeholder: 'tulis angka (contoh: 12)', ans: ['40'] },
+          { tag: 'Rasio Satuan', text: 'Kakak mengetik 420 kata dalam 7 menit. Berapa kata yang diketik per 1 menit?', visual: null, placeholder: 'tulis angka (contoh: 12)', ans: ['60'] },
+          { tag: 'Rasio Satuan', text: 'Harga 8 buah buku gambar adalah Rp36.000. Berapa rupiah harga 1 buku gambar?', visual: null, placeholder: 'contoh: 5000', ans: ['4500'] },
+          { tag: 'Membandingkan Penawaran', text: 'Perhatikan dua penawaran berikut. Toko manakah yang harga per bungkusnya lebih murah?', visual: () => drawCompareCardsSVG('Toko A', '4 bungkus = Rp12.800', 'Toko B', '6 bungkus = Rp18.600'), choices: ['Toko A', 'Toko B'], ans: ['Toko B'] },
+          { tag: 'Membandingkan Penawaran', text: 'Perhatikan dua kemasan jus berikut. Kemasan manakah yang lebih hemat per mililiternya?', visual: () => drawCompareCardsSVG('Kemasan Kecil', '250 ml = Rp5.000', 'Kemasan Besar', '1.000 ml = Rp18.000'), choices: ['Kemasan Kecil', 'Kemasan Besar'], ans: ['Kemasan Besar'] },
+          { tag: 'Membandingkan Kecepatan', text: 'Andi bersepeda 12 km dalam 30 menit, sedangkan Bagas 18 km dalam 40 menit. Siapakah yang bersepeda lebih cepat?', visual: () => drawCompareCardsSVG('Andi', '12 km / 30 menit', 'Bagas', '18 km / 40 menit'), choices: ['Andi', 'Bagas'], ans: ['Bagas'] },
+          { tag: 'Membandingkan Penawaran', text: 'Paket A berisi 10 bolpoin Rp25.000. Paket B berisi 12 bolpoin Rp28.800. Paket mana yang lebih murah per bolpoin?', visual: () => drawCompareCardsSVG('Paket A', '10 bolpoin = Rp25.000', 'Paket B', '12 bolpoin = Rp28.800'), choices: ['Paket A', 'Paket B'], ans: ['Paket B'] },
+          { tag: 'Kesamaan Rasio', text: 'Isilah bilangan yang tepat agar menjadi rasio senilai: 3 : 5 = 12 : ...', visual: null, placeholder: 'tulis angka (contoh: 12)', ans: ['20'] },
+          { tag: 'Kesamaan Rasio', text: 'Manakah rasio berikut yang senilai dengan 4 : 6?', visual: null, choices: ['6 : 9', '8 : 10', '10 : 12'], ans: ['6 : 9'] },
+          { tag: 'Kesamaan Rasio', text: 'Isilah bilangan yang tepat: ... : 24 = 5 : 8', visual: null, placeholder: 'tulis angka (contoh: 12)', ans: ['15'] },
+          { tag: 'Kesamaan Rasio', text: 'Jika 6 liter cat dapat mengecat tembok seluas 42 m², berapa liter cat untuk tembok seluas 70 m²?', visual: null, placeholder: 'tulis angka (contoh: 12)', ans: ['10'] },
+          { tag: 'Kesamaan Rasio', text: 'Untuk membuat 15 gelas es teh dibutuhkan 450 gram gula. Berapa gram gula untuk 25 gelas es teh?', visual: null, placeholder: 'tulis angka (contoh: 12)', ans: ['750'] },
+          { tag: 'Tabel Rasio', text: 'Perhatikan tabel kesamaan rasio di bawah. Berapakah nilai A + B?', visual: () => `<table class="mini-table"><thead><tr><th>Kotak</th><th>2</th><th>4</th><th>A</th><th>10</th></tr></thead><tbody><tr><td><b>Kue</b></td><td>12</td><td>B</td><td>36</td><td>60</td></tr></tbody></table>`, placeholder: 'tulis angka (contoh: 12)', ans: ['30'] },
+          { tag: 'Tabel Rasio', text: 'Setiap 200 gram tepung memerlukan 2 butir telur. Jika tersedia 700 gram tepung, berapa butir telur yang diperlukan?', visual: null, placeholder: 'tulis angka (contoh: 12)', ans: ['7'] },
+          { tag: 'Rasio Durasi Waktu', text: 'Rasio waktu belajar Matematika terhadap membaca buku adalah 3 : 2. Jika belajar Matematika 45 menit, berapa menit membaca buku?', visual: null, placeholder: 'tulis angka (contoh: 12)', ans: ['30'] },
+          { tag: 'Rasio Durasi Waktu', text: 'Dalam 1 hari (24 jam), rasio waktu tidur Doni terhadap waktu bangunnya adalah 1 : 2. Berapa jam Doni tidur dalam sehari?', visual: null, placeholder: 'tulis angka (contoh: 12)', ans: ['8'] },
+          { tag: 'Skala Peta', text: 'Setiap 3 cm pada peta mewakili jarak sebenarnya 15 km. Jika jarak dua kota di peta 8 cm, berapa km jarak sebenarnya?', visual: () => drawCompareCardsSVG('Skala Peta', '3 cm = 15 km', 'Jarak di Peta', '8 cm = ? km'), placeholder: 'tulis angka (contoh: 12)', ans: ['40'] },
+          { tag: 'Rasio Campuran', text: 'Campuran pasir dan semen memiliki rasio 4 : 1. Jika ada 20 ember pasir, berapa ember total campuran yang dihasilkan?', visual: null, placeholder: 'tulis angka (contoh: 12)', ans: ['25'] }
+        ]
+      },
+      {
+        id: 2,
+        title: 'Mengonstruksi & Mengurai Kubus Balok',
+        desc: 'Setiap soal dilengkapi gambar 3D isometrik susunan kubus dan balok.',
+        questions: [
+          { tag: 'Menghitung Kubus', text: 'Hitunglah banyak kubus satuan yang menyusun bangun pada gambar berikut!', visual: () => drawCubeStackSVG([[2, 1, 1]]), placeholder: 'tulis angka (contoh: 12)', ans: ['4'] },
+          { tag: 'Menghitung Kubus', text: 'Alas bangun berukuran 2 × 2 kubus satuan dan ada 1 kubus di atasnya. Berapa jumlah seluruh kubus satuan?', visual: () => drawCubeStackSVG([[2, 1], [1, 1]]), placeholder: 'tulis angka (contoh: 12)', ans: ['5'] },
+          { tag: 'Menghitung Kubus', text: 'Jika susunan balok pada gambar diuraikan menjadi kubus satuan, berapa banyak kubus satuan yang diperoleh?', visual: () => drawCubeStackSVG([[1, 1, 1], [1, 1, 1]]), placeholder: 'tulis angka (contoh: 12)', ans: ['6'] },
+          { tag: 'Kubus Bertingkat', text: 'Hitunglah jumlah seluruh kubus satuan pada susunan 3 tingkat berikut (termasuk yang tersembunyi di bawah)!', visual: () => drawCubeStackSVG([[3, 2], [2, 1]]), placeholder: 'tulis angka (contoh: 12)', ans: ['8'] },
+          { tag: 'Kubus Bertingkat', text: 'Lapisan dasar berukuran 3 × 3, lalu di pojok belakang ditumpuk kubus seperti gambar. Berapa total kubus seluruhnya?', visual: () => drawCubeStackSVG([[3, 1, 1], [1, 1, 1], [1, 1, 1]]), placeholder: 'tulis angka (contoh: 12)', ans: ['11'] },
+          { tag: 'Kubus Tersembunyi', text: 'Dari susunan 11 kubus pada gambar di bawah, berapa banyak kubus di lapisan dasar yang tertindih langsung oleh kubus di atasnya?', visual: () => drawCubeStackSVG([[3, 1, 1], [1, 1, 1], [1, 1, 1]]), placeholder: 'tulis angka (contoh: 12)', ans: ['1'] },
+          { tag: 'Konstruksi Kubus Utuh', text: 'Berapa banyak kubus satuan yang membentuk sebuah kubus besar utuh berukuran 2 × 2 × 2?', visual: () => drawCubeStackSVG([[2, 2], [2, 2]]), placeholder: 'tulis angka (contoh: 12)', ans: ['8'] },
+          { tag: 'Melengkapi Kubus Besar', text: 'Untuk membuat kubus besar 3 × 3 × 3, sudah terpasang 19 kubus. Berapa kubus lagi yang kurang (ditunjukkan garis putus-putus)?', visual: () => drawCubeStackSVG([[3, 3, 2], [3, 2, 1], [2, 2, 1]], [[3, 3, 3], [3, 3, 3], [3, 3, 3]]), placeholder: 'tulis angka (contoh: 12)', ans: ['8'] },
+          { tag: 'Melengkapi Balok', text: 'Balok besar berukuran 4 × 3 × 2 sudah terisi 15 kubus. Berapa kubus lagi yang dibutuhkan agar menjadi balok utuh?', visual: () => drawCubeStackSVG([[2, 2, 2, 1], [2, 2, 1, 0], [1, 1, 1, 0]], [[2, 2, 2, 2], [2, 2, 2, 2], [2, 2, 2, 2]]), placeholder: 'tulis angka (contoh: 12)', ans: ['9'] },
+          { tag: 'Melengkapi Balok', text: 'Kotak berukuran 5 × 3 × 2 baru diisi lapisan bawahnya saja hingga penuh. Berapa kubus lagi yang bisa dimasukkan?', visual: () => drawCubeStackSVG([[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]], [[2, 2, 2, 2, 2], [2, 2, 2, 2, 2], [2, 2, 2, 2, 2]]), placeholder: 'tulis angka (contoh: 12)', ans: ['15'] },
+          { tag: 'Melengkapi Balok', text: 'Susunan biru pada gambar ingin dilengkapi (garis putus-putus) menjadi balok utuh 3 × 1 × 2. Berapa kubus tambahan yang diperlukan?', visual: () => drawCubeStackSVG([[2, 1, 1]], [[2, 2, 2]]), placeholder: 'tulis angka (contoh: 12)', ans: ['2'] },
+          { tag: 'Mengurai Lapisan', text: 'Sebuah balok besar berisi 24 kubus satuan diurai menjadi 3 lapisan mendatar yang sama. Berapa kubus pada setiap lapisan?', visual: () => drawCubeStackSVG([[3, 3, 3, 3], [3, 3, 3, 3]], null, 'Balok 4 × 2 × 3 (24 kubus)'), placeholder: 'tulis angka (contoh: 12)', ans: ['8'] },
+          { tag: 'Mengurai Lapisan', text: 'Kubus besar 4 × 4 × 4 diurai menjadi 4 lempeng tipis yang sama. Berapa kubus satuan dalam 1 lempeng?', visual: () => drawCubeStackSVG([[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]], null, '1 Lempeng = 4 × 4'), placeholder: 'tulis angka (contoh: 12)', ans: ['16'] },
+          { tag: 'Mengurai Gabungan', text: 'Bangun gabungan terdiri dari balok 3 × 2 × 2 dan kubus 2 × 2 × 2. Berapa total kubus satuannya jika semua diurai?', visual: () => drawCubeStackSVG([[2, 2, 2, 2, 2], [2, 2, 2, 2, 2]], null, '3×2×2 + 2×2×2'), placeholder: 'tulis angka (contoh: 12)', ans: ['20'] },
+          { tag: 'Mengurai Susunan', text: 'Rina memiliki 36 kubus satuan dan mengurainya menjadi 2 balok yang sama besar. Berapa banyak kubus pada 1 balok?', visual: () => drawCubeStackSVG([[2, 2, 2], [2, 2, 2], [2, 2, 2]], null, 'Contoh 1 balok (18 kubus)'), placeholder: 'tulis angka (contoh: 12)', ans: ['18'] },
+          { tag: 'Mengurai Susunan', text: 'Balok berukuran 4 × 3 × 2 dipotong tepat di tengah menurut panjangnya menjadi dua bagian sama besar. Berapa kubus pada satu bagian?', visual: () => drawCubeStackSVG([[2, 2], [2, 2], [2, 2]], [[2, 2, 2, 2], [2, 2, 2, 2], [2, 2, 2, 2]], 'Setengah dari 4 × 3 × 2'), placeholder: 'tulis angka (contoh: 9)', ans: ['12'] },
+          { tag: 'Konstruksi Bangun', text: 'Dua balok berukuran 3 × 2 × 1 ditempelkan bersebelahan pada sisi panjangnya (sisi 3). Berapa ukuran balok gabungan yang baru?', visual: () => drawCubeStackSVG([[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]), choices: ['3 × 4 × 1', '6 × 2 × 1', '3 × 2 × 2'], ans: ['3 × 4 × 1'] },
+          { tag: 'Konstruksi Huruf T', text: 'Perhatikan susunan kubus berbentuk tangga/tiang 3 tingkat berikut. Berapa banyak kubus satuan penyusunnya?', visual: () => drawCubeStackSVG([[1, 3, 1]]), placeholder: 'tulis angka (contoh: 12)', ans: ['5'] },
+          { tag: 'Perbandingan Susunan', text: 'Susunan P berukuran 4 × 2 × 2 dan Susunan Q berukuran 3 × 3 × 2. Berapa selisih banyak kubus kedua susunan itu?', visual: () => drawCompareCardsSVG('Susunan P', '4 × 2 × 2 kubus', 'Susunan Q', '3 × 3 × 2 kubus'), placeholder: 'tulis angka (contoh: 12)', ans: ['2'] },
+          { tag: 'Konstruksi Balok', text: 'Tersedia 12 kubus satuan. Jika harus disusun menjadi balok utuh setinggi 2 kubus, ukuran alas mana yang tepat?', visual: () => drawCubeStackSVG([[2, 2, 2], [2, 2, 2]]), choices: ['3 × 2', '4 × 3', '2 × 2'], ans: ['3 × 2'] }
+        ]
+      },
+      {
+        id: 3,
+        title: 'Visualisasi Spasial',
+        desc: 'Setiap soal menampilkan gambar 3D atau pola tampak 2D (Depan, Atas, Samping).',
+        questions: [
+          { tag: 'Tampak Depan', text: 'Amati susunan kubus 3D di bawah, lalu pilih pola yang menunjukkan <b>Tampak Depan</b>-nya!', visual: () => drawCubeStackSVG([[2, 1, 1]]) + draw3PatternsSVG([[1,0,0],[1,1,1]], [[1,1],[1,1]], [[0,1,0],[1,1,1]]), choices: ['Pola A', 'Pola B', 'Pola C'], ans: ['Pola A'] },
+          { tag: 'Tampak Depan', text: 'Kubus besar 2 × 2 × 2 pada gambar dilihat lurus dari depan. Berapa kotak persegi yang tampak?', visual: () => drawCubeStackSVG([[2, 2], [2, 2]]), placeholder: 'tulis angka (contoh: 12)', ans: ['4'] },
+          { tag: 'Tampak Depan', text: 'Amati susunan kubus 3D di bawah, lalu pilih pola yang menunjukkan <b>Tampak Depan</b>-nya!', visual: () => drawCubeStackSVG([[1, 2, 1]]) + draw3PatternsSVG([[1,0,0],[1,1,1]], [[1,1],[1,1]], [[0,1,0],[1,1,1]]), choices: ['Pola A', 'Pola B', 'Pola C'], ans: ['Pola C'] },
+          { tag: 'Tampak Depan', text: 'Tangga kubus memiliki tinggi 1, 2, dan 3 dari kiri ke kanan. Jika dilihat dari depan, berapa kotak persegi yang terlihat?', visual: () => drawCubeStackSVG([[1, 2, 3]]), placeholder: 'tulis angka (contoh: 12)', ans: ['6'] },
+          { tag: 'Tampak Depan', text: 'Balok berukuran panjang 5, lebar 2, tinggi 3 dilihat dari depan. Ukuran persegi panjang yang tampak adalah ...', visual: () => drawCubeStackSVG([[3, 3, 3, 3, 3], [3, 3, 3, 3, 3]]), choices: ['5 × 3', '5 × 2', '2 × 3'], ans: ['5 × 3'] },
+          { tag: 'Tampak Atas', text: 'Amati susunan kubus dengan alas 2 × 2 berikut. Jika dilihat tepat dari atas (<b>Tampak Atas</b>), pola mana yang terlihat?', visual: () => drawCubeStackSVG([[3, 1], [1, 1]]) + draw3PatternsSVG([[1,0,0],[1,1,1]], [[1,1],[1,1]], [[0,1,0],[1,1,1]]), choices: ['Pola A', 'Pola B', 'Pola C'], ans: ['Pola B'] },
+          { tag: 'Tampak Atas', text: 'Menara 5 kubus disusun lurus ke atas. Jika dilihat tepat dari atas, berapa kotak persegi yang terlihat?', visual: () => drawCubeStackSVG([[5]]), placeholder: 'tulis angka (contoh: 12)', ans: ['1'] },
+          { tag: 'Tampak Atas', text: 'Balok berukuran panjang 4, lebar 3, tinggi 2 dilihat dari atas. Berapa banyak kotak persegi yang terlihat?', visual: () => drawCubeStackSVG([[2,2,2,2],[2,2,2,2],[2,2,2,2]]), placeholder: 'tulis angka (contoh: 9)', ans: ['12'] },
+          { tag: 'Tampak Atas', text: 'Jika kita menambah tinggi tumpukan kubus pada kotak yang sudah ada (seperti gambar), apakah gambar <b>Tampak Atas</b>-nya berubah?', visual: () => drawCubeStackSVG([[1,1],[1,1]]) + drawCubeStackSVG([[3,1],[1,1]]), choices: ['Tidak berubah', 'Berubah'], ans: ['Tidak berubah'] },
+          { tag: 'Tampak Atas', text: 'Susunan huruf L di lantai terdiri dari 3 kubus ke kanan dan 2 kubus ke belakang di ujung kiri. Berapa kotak terlihat pada <b>Tampak Atas</b>?', visual: () => drawCubeStackSVG([[1, 0, 0], [1, 1, 1]]), placeholder: 'tulis angka (contoh: 12)', ans: ['4'] },
+          { tag: 'Tampak Samping', text: 'Amati susunan 3 kubus mendatar dan 1 kubus di atas kiri. Jika dilihat dari samping kanan, berapa kotak yang terlihat?', visual: () => drawCubeStackSVG([[2, 1, 1]]), placeholder: 'tulis angka (contoh: 12)', ans: ['2'] },
+          { tag: 'Tampak Samping', text: 'Balok berukuran panjang 5, lebar 2, tinggi 4 dilihat dari samping kanan. Berapa ukuran persegi panjang yang terlihat?', visual: () => drawCubeStackSVG([[4,4,4,4,4],[4,4,4,4,4]]), choices: ['2 × 4', '5 × 4', '5 × 2'], ans: ['2 × 4'] },
+          { tag: 'Tampak Samping', text: 'Susunan memiliki kedalaman 3 baris ke belakang dengan tinggi 1, 2, dan 1. Pola mana yang menunjukkan <b>Tampak Samping</b>-nya?', visual: () => drawCubeStackSVG([[1],[2],[1]]) + draw3PatternsSVG([[1,0,0],[1,1,1]], [[1,1],[1,1]], [[0,1,0],[1,1,1]]), choices: ['Pola A', 'Pola B', 'Pola C'], ans: ['Pola C'] },
+          { tag: 'Tampak Samping', text: 'Jika susunan tidak simetris seperti gambar dilihat dari samping kanan dan samping kiri, bagaimana bentuk kedua gambarnya?', visual: () => drawCubeStackSVG([[2, 1], [1, 1]]), choices: ['Saling berkebalikan (cermin)', 'Selalu sama persis'], ans: ['Saling berkebalikan (cermin)'] },
+          { tag: 'Tampak Samping', text: 'Suatu bangun punya tampak depan 2 × 2 dan tampak samping kanan hanya 1 kolom tinggi 2 kotak. Berapa kedalaman (lebar) bangun itu?', visual: () => draw2DViewSVG([[1,1],[1,1]], '#3b82f6', '#1d4ed8', 'Depan') + draw2DViewSVG([[1],[1]], '#14b8a6', '#0f766e', 'Samping'), placeholder: 'tulis angka (contoh: 12)', ans: ['1'] },
+          { tag: 'Menebak Bangun 3D', text: 'Bangun ruang apa yang tampak depan, tampak atas, dan tampak sampingnya selalu berbentuk persegi 3 × 3?', visual: () => draw2DViewSVG([[1,1,1],[1,1,1],[1,1,1]], '#3b82f6', '#1d4ed8', 'Depan = Atas = Samping'), choices: ['Kubus 3 × 3 × 3', 'Balok 3 × 3 × 2', 'Prisma'], ans: ['Kubus 3 × 3 × 3'] },
+          { tag: 'Menebak Bangun 3D', text: 'Amati ketiga tampak 2D berikut (Depan, Atas, Samping). Berapa banyak kubus satuan penyusun bangun utuhnya?', visual: () => draw2DViewSVG([[1,1,1]], '#3b82f6', '#1d4ed8', 'Depan (3×1)') + draw2DViewSVG([[1,1,1],[1,1,1]], '#14b8a6', '#0f766e', 'Atas (3×2)'), placeholder: 'tulis angka (contoh: 12)', ans: ['6'] },
+          { tag: 'Kubus Minimum', text: 'Diketahui tampak atas adalah persegi 2 × 2 dan tinggi paling atasnya 2 kubus. Berapa jumlah kubus <b>paling sedikit</b> yang mungkin?', visual: () => draw2DViewSVG([[1,1],[1,1]], '#14b8a6', '#0f766e', 'Tampak Atas (2×2)'), placeholder: 'tulis angka (contoh: 12)', ans: ['5'] },
+          { tag: 'Kubus Maksimum', text: 'Dari tampak atas 2 × 2 dengan tinggi maksimal 2 kubus, berapa jumlah kubus <b>paling banyak</b> yang mungkin?', visual: () => draw2DViewSVG([[1,1],[1,1]], '#14b8a6', '#0f766e', 'Tampak Atas (2×2)'), placeholder: 'tulis angka (contoh: 12)', ans: ['8'] },
+          { tag: 'Arah Pandang Tabung', text: 'Sebuah tabung berdiri tegak di atas meja. Bentuk apakah yang terlihat jika dilihat tepat dari atas (<b>Tampak Atas</b>)?', visual: () => svgWrap(160, 100, `<ellipse cx="80" cy="24" rx="34" ry="12" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/><path d="M46 24 L46 74 A34 12 0 0 0 114 74 L114 24" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>`), choices: ['Lingkaran', 'Persegi panjang', 'Segitiga'], ans: ['Lingkaran'] }
+        ]
+      },
+      {
+        id: 4,
+        title: 'Letak Koordinat',
+        desc: 'Setiap soal dilengkapi peta bidang berpetak (x = mendatar, y = tegak).',
+        questions: [
+          { tag: 'Membaca Koordinat', text: 'Perhatikan titik <b>Sekolah</b> pada peta berpetak berikut. Tuliskan letak koordinatnya!', visual: () => drawCoordSVG({ points: [{ x: 2, y: 4, label: 'Sekolah', color: '#2563eb' }] }), placeholder: 'contoh: 1,2', ans: ['2,4'] },
+          { tag: 'Membaca Koordinat', text: 'Tuliskan letak koordinat <b>Taman</b> pada peta di bawah!', visual: () => drawCoordSVG({ points: [{ x: 5, y: 3, label: 'Taman', color: '#0d9488' }] }), placeholder: 'contoh: 1,2', ans: ['5,3'] },
+          { tag: 'Membaca Koordinat', text: 'Tuliskan letak koordinat <b>Rumah</b> pada peta berikut!', visual: () => drawCoordSVG({ points: [{ x: 1, y: 1, label: 'Rumah', color: '#e11d48' }] }), placeholder: 'contoh: 3,4', ans: ['1,1'] },
+          { tag: 'Membaca Koordinat', text: 'Di titik koordinat manakah letak <b>Perpus</b>?', visual: () => drawCoordSVG({ points: [{ x: 6, y: 5, label: 'Perpus', color: '#7c3aed' }] }), placeholder: 'contoh: 1,2', ans: ['6,5'] },
+          { tag: 'Titik pada Sumbu', text: 'Tuliskan koordinat <b>Klinik</b> yang berada tepat di garis sumbu tegak (y)!', visual: () => drawCoordSVG({ points: [{ x: 0, y: 3, label: 'Klinik', color: '#0284c7' }] }), placeholder: 'contoh: 1,2', ans: ['0,3'] },
+          { tag: 'Jarak Mendatar', text: 'Berapa satuan jarak mendatar antara <b>Rumah (1, 1)</b> dan <b>Pasar (4, 1)</b>?', visual: () => drawCoordSVG({ line: [[1, 1], [4, 1]], points: [{ x: 1, y: 1, label: 'Rumah', color: '#e11d48' }, { x: 4, y: 1, label: 'Pasar', color: '#d97706' }] }), placeholder: 'tulis angka (contoh: 12)', ans: ['3'] },
+          { tag: 'Menentukan Objek', text: 'Tempat apakah yang terletak pada koordinat <b>(5, 3)</b>?', visual: () => drawCoordSVG({ points: [{ x: 2, y: 4, label: 'Sekolah', color: '#2563eb' }, { x: 5, y: 3, label: 'Taman', color: '#0d9488' }, { x: 4, y: 1, label: 'Pasar', color: '#d97706' }] }), choices: ['Sekolah', 'Taman', 'Pasar'], ans: ['Taman'] },
+          { tag: 'Menentukan Objek', text: 'Tempat apakah yang memiliki nilai koordinat tegak <b>y = 1</b>?', visual: () => drawCoordSVG({ points: [{ x: 2, y: 4, label: 'Sekolah', color: '#2563eb' }, { x: 4, y: 1, label: 'Pasar', color: '#d97706' }] }), choices: ['Sekolah', 'Pasar'], ans: ['Pasar'] },
+          { tag: 'Titik Tengah', text: 'Sebuah pos ronda berada tepat di tengah garis antara Rumah (1, 1) dan Pasar (5, 1). Di koordinat manakah pos ronda itu?', visual: () => drawCoordSVG({ line: [[1, 1], [5, 1]], points: [{ x: 1, y: 1, label: 'Rumah (1,1)', color: '#e11d48' }, { x: 5, y: 1, label: 'Pasar (5,1)', color: '#d97706' }] }), placeholder: 'contoh: 1,2', ans: ['3,1'] },
+          { tag: 'Pergeseran Titik', text: 'Dari <b>Rumah (1, 1)</b>, Andi berjalan 3 langkah ke kanan dan 2 langkah ke atas. Di koordinat manakah Andi sekarang?', visual: () => drawCoordSVG({ points: [{ x: 1, y: 1, label: 'Rumah (1,1)', color: '#e11d48' }] }), placeholder: 'contoh: 1,2', ans: ['4,3'] },
+          { tag: 'Rute Perjalanan', text: 'Dari <b>Sekolah (2, 4)</b> menuju <b>Taman (5, 3)</b>, rute pergeseran mana yang benar?', visual: () => drawCoordSVG({ line: [[2, 4], [5, 3]], points: [{ x: 2, y: 4, label: 'Sekolah', color: '#2563eb' }, { x: 5, y: 3, label: 'Taman', color: '#0d9488' }] }), choices: ['3 kanan, 1 bawah', '3 kiri, 1 atas', '2 kanan, 1 bawah'], ans: ['3 kanan, 1 bawah'] },
+          { tag: 'Rute Mata Angin', text: 'Dari <b>Pasar (4, 1)</b> menuju <b>Perpus (6, 5)</b> (kanan = Timur, atas = Utara), rute mana yang benar?', visual: () => drawCoordSVG({ line: [[4, 1], [6, 5]], points: [{ x: 4, y: 1, label: 'Pasar', color: '#d97706' }, { x: 6, y: 5, label: 'Perpus', color: '#7c3aed' }] }), choices: ['2 Timur, 4 Utara', '4 Timur, 2 Utara', '2 Barat, 4 Selatan'], ans: ['2 Timur, 4 Utara'] },
+          { tag: 'Pergeseran Titik', text: 'Titik awal berada di (6, 4). Jika digeser 4 satuan ke kiri dan 2 satuan ke bawah, menjadi koordinat berapakah?', visual: () => drawCoordSVG({ points: [{ x: 6, y: 4, label: '(6, 4)', color: '#2563eb' }] }), placeholder: 'contoh: 1,3', ans: ['2,2'] },
+          { tag: 'Pergeseran Titik', text: 'Siti di (3, 2) bergerak 2 langkah ke Utara (atas), 3 ke Timur (kanan), lalu 1 ke Selatan (bawah). Di mana posisi akhirnya?', visual: () => drawCoordSVG({ points: [{ x: 3, y: 2, label: 'Awal (3,2)', color: '#0d9488' }] }), placeholder: 'contoh: 1,2', ans: ['6,3'] },
+          { tag: 'Mencari Titik Awal', text: 'Setelah bergeser 3 ke kanan dan 4 ke atas, Dina tiba di (5, 5). Di koordinat manakah posisi awal Dina?', visual: () => drawCoordSVG({ points: [{ x: 5, y: 5, label: 'Akhir (5,5)', color: '#7c3aed' }] }), placeholder: 'contoh: 1,4', ans: ['2,1'] },
+          { tag: 'Bangun Datar', text: 'Titik A(1,1), B(5,1), C(5,4), dan D(1,4) dihubungkan seperti gambar. Bangun datar apakah yang terbentuk?', visual: () => drawCoordSVG({ poly: [[1,1],[5,1],[5,4],[1,4]], points: [{x:1,y:1,label:'A'},{x:5,y:1,label:'B'},{x:5,y:4,label:'C'},{x:1,y:4,label:'D'}] }), choices: ['Persegi panjang', 'Persegi', 'Trapesium'], ans: ['Persegi panjang'] },
+          { tag: 'Melengkapi Persegi', text: 'Titik P(2,1), Q(5,1), dan R(5,4) adalah 3 sudut persegi. Tentukan koordinat titik keempat (S)!', visual: () => drawCoordSVG({ line: [[2,1],[5,1]], points: [{x:2,y:1,label:'P(2,1)'},{x:5,y:1,label:'Q(5,1)'},{x:5,y:4,label:'R(5,4)'}] }), placeholder: 'contoh: 1,2', ans: ['2,4'] },
+          { tag: 'Jenis Segitiga', text: 'Segitiga KLM dengan titik K(1,1), L(5,1), dan M(1,4) pada gambar termasuk jenis segitiga apa?', visual: () => drawCoordSVG({ poly: [[1,1],[5,1],[1,4]], points: [{x:1,y:1,label:'K'},{x:5,y:1,label:'L'},{x:1,y:4,label:'M'}] }), choices: ['Segitiga siku-siku', 'Segitiga sama sisi', 'Segitiga tumpul'], ans: ['Segitiga siku-siku'] },
+          { tag: 'Luas pada Koordinat', text: 'Berapa satuan petak luas persegi panjang ABCD pada gambar di bawah?', visual: () => drawCoordSVG({ poly: [[1,1],[5,1],[5,4],[1,4]], points: [{x:1,y:1,label:'A'},{x:5,y:1,label:'B'},{x:5,y:4,label:'C'},{x:1,y:4,label:'D'}] }), placeholder: 'tulis angka (contoh: 9)', ans: ['12'] },
+          { tag: 'Pencerminan', text: 'Titik (2, 4) dicerminkan mendatar melewati garis x = 4 (jarak sama ke kanan). Di koordinat manakah bayangannya?', visual: () => drawCoordSVG({ line: [[4, 0], [4, 5]], points: [{ x: 2, y: 4, label: 'Titik (2,4)', color: '#2563eb' }] }), placeholder: 'contoh: 1,2', ans: ['6,4'] }
+        ]
+      }
+    ];
+
+    // ===== STATE & NORMALIZATION =====
+    let activeTopicId = 1;
+    const userAnswers = {}; // key: `${topicId}-${idx}` -> string
+    const checkedState = {}; // key: `${topicId}-${idx}` -> { ok: boolean, attemptsLeft: number, done: boolean, msg: string }
+
+    function getAttemptsLeft(key) {
+      return checkedState[key] ? checkedState[key].attemptsLeft : 2;
+    }
+
+    function normalizeAnswer(raw) {
+      if (!raw) return '';
+      let s = raw.trim().toLowerCase();
+      s = s.replace(/rp\.?\s*/g, '').replace(/\./g, '').replace(/[()]/g, '');
+      s = s.replace(/\s*:\s*/g, ':').replace(/\s*,\s*/g, ',');
+      return s;
+    }
+
+    function isMatch(userRaw, validList) {
+      const u = normalizeAnswer(userRaw);
+      if (!u) return false;
+      for (const v of validList) {
+        if (u === normalizeAnswer(v)) return true;
+        if (/^\d+$/.test(v) && u.startsWith(v + ' ')) return true;
+      }
+      return false;
+    }
+
+    // ===== RENDERING =====
+    function renderNav() {
+      const nav = document.getElementById('navPills');
+      nav.innerHTML = TOPICS.map(t => `
+        <button type="button" class="tab-btn ${t.id === activeTopicId ? 'active' : ''}" data-id="${t.id}">
+          <span class="tab-num">${t.questions.length} Soal • Materi ${t.id}</span>
+          <span class="tab-title">${t.title}</span>
+        </button>
+      `).join('');
+      nav.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTopicId = Number(btn.dataset.id);
+          renderNav();
+          renderPanel();
+        });
+      });
+    }
+
+    function updateScore() {
+      const topic = TOPICS.find(t => t.id === activeTopicId);
+      let correctCount = 0;
+      topic.questions.forEach((_, idx) => {
+        const st = checkedState[`${topic.id}-${idx}`];
+        if (st && st.ok) correctCount++;
+      });
+      document.getElementById('scorePill').textContent = `Skor: ${correctCount} / ${topic.questions.length}`;
+    }
+
+    function checkSingle(topicId, idx) {
+      const topic = TOPICS.find(t => t.id === topicId);
+      const q = topic.questions[idx];
+      const key = `${topicId}-${idx}`;
+      const prev = checkedState[key] || { ok: false, attemptsLeft: 2, done: false, msg: '' };
+      if (prev.done) return;
+
+      const val = userAnswers[key] || '';
+      if (!val.trim()) {
+        const fb = document.getElementById(`fb-${key}`);
+        fb.className = 'q-feedback show err';
+        fb.textContent = 'Isi atau pilih jawabanmu terlebih dahulu (kesempatan tidak berkurang).';
+        return;
+      }
+
+      const ok = isMatch(val, q.ans);
+      const nextAttempts = ok ? prev.attemptsLeft : prev.attemptsLeft - 1;
+      const done = ok || nextAttempts <= 0;
+
+      let msg = '';
+      if (ok) {
+        msg = prev.attemptsLeft === 2 ? 'Benar! Jawabanmu tepat.' : 'Benar pada kesempatan ke-2!';
+      } else if (nextAttempts > 0) {
+        msg = `Kurang tepat. Kamu masih punya ${nextAttempts} kesempatan lagi!`;
+      } else {
+        const displayAns = q.ans[0].includes(',') && !q.choices ? q.ans[0].replace(',', ', ') : q.ans[0];
+        msg = `Kesempatan habis. Jawaban yang benar: ${displayAns}`;
+      }
+
+      checkedState[key] = { ok, attemptsLeft: nextAttempts, done, msg };
+      renderPanel();
+    }
+
+    function renderPanel() {
+      const topic = TOPICS.find(t => t.id === activeTopicId);
+      document.getElementById('panelTitle').textContent = `Materi ${topic.id}: ${topic.title}`;
+      document.getElementById('panelDesc').textContent = topic.desc;
+      document.getElementById('btnCheckAll').textContent = `Koreksi Semua (${topic.questions.length} Soal)`;
+
+      const list = document.getElementById('qList');
+      list.innerHTML = topic.questions.map((q, idx) => {
+        const key = `${topic.id}-${idx}`;
+        const saved = userAnswers[key] || '';
+        const st = checkedState[key];
+        const attemptsLeft = st ? st.attemptsLeft : 2;
+        const isDone = st ? st.done : false;
+        const cardCls = st ? (st.ok ? 'is-correct' : (isDone ? 'is-wrong' : '')) : '';
+        const visHtml = q.visual ? `<div class="q-visual">${q.visual()}</div>` : '';
+        const disabledAttr = isDone ? 'disabled' : '';
+
+        let inputHtml = '';
+        if (q.choices) {
+          inputHtml = `<div class="choice-group" data-key="${key}">` +
+            q.choices.map(ch => `<button type="button" class="choice-btn ${saved === ch ? 'selected' : ''}" data-val="${ch}" ${disabledAttr}>${ch}</button>`).join('') +
+            `</div>`;
+        } else {
+          inputHtml = `<input type="text" class="ans-input" data-key="${key}" value="${saved.replace(/"/g, '&quot;')}" placeholder="${q.placeholder || 'Tulis jawaban...'}" ${disabledAttr} />`;
+        }
+
+        let fbHtml = `<div class="q-feedback" id="fb-${key}"></div>`;
+        if (st && st.msg) {
+          fbHtml = `<div class="q-feedback show ${st.ok ? 'ok' : 'err'}" id="fb-${key}">${st.msg}</div>`;
+        }
+
+        const attemptText = isDone ? (st.ok ? 'Selesai ✓' : 'Kesempatan habis') : `Sisa kesempatan: ${attemptsLeft}/2`;
+
+        return `
+          <div class="q-card ${cardCls}" id="card-${key}">
+            <div class="q-top">
+              <span class="q-num">${idx + 1}</span>
+              <div class="q-content">
+                <span class="q-tag">${q.tag}</span><span class="attempt-badge">${attemptText}</span>
+                <div class="q-text">${q.text}</div>
+                ${visHtml}
+                <div class="q-answer-row">
+                  ${inputHtml}
+                  <button type="button" class="btn-check" data-idx="${idx}" ${disabledAttr}>Cek</button>
+                </div>
+                ${fbHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.ans-input').forEach(inp => {
+        inp.addEventListener('input', e => {
+          userAnswers[e.target.dataset.key] = e.target.value;
+        });
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            const idx = Number(e.target.dataset.key.split('-')[1]);
+            checkSingle(activeTopicId, idx);
+          }
+        });
+      });
+
+      list.querySelectorAll('.choice-group').forEach(grp => {
+        const key = grp.dataset.key;
+        grp.querySelectorAll('.choice-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (btn.disabled) return;
+            userAnswers[key] = btn.dataset.val;
+            grp.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+          });
+        });
+      });
+
+      list.querySelectorAll('.btn-check').forEach(btn => {
+        btn.addEventListener('click', () => checkSingle(activeTopicId, Number(btn.dataset.idx)));
+      });
+
+      updateScore();
+    }
+
+    document.getElementById('btnCheckAll').addEventListener('click', () => {
+      const topic = TOPICS.find(t => t.id === activeTopicId);
+      topic.questions.forEach((_, idx) => checkSingle(activeTopicId, idx));
+    });
+
+    document.getElementById('btnReset').addEventListener('click', () => {
+      const topic = TOPICS.find(t => t.id === activeTopicId);
+      topic.questions.forEach((_, idx) => {
+        const key = `${topic.id}-${idx}`;
+        delete userAnswers[key];
+        delete checkedState[key];
+      });
+      renderPanel();
+    });
+
+    document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+    renderNav();
+    renderPanel();
+  </script>
+</body>
+</html>
